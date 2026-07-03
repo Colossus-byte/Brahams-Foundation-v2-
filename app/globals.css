@@ -1937,6 +1937,17 @@ ul { list-style: none; }
 }
 
 /* ================================================================
+   DONATE — PAYMENT PULSE
+================================================================ */
+@keyframes paymentPulse {
+  0%   { box-shadow: 0 0 0 0px rgba(201,168,76,0.55); }
+  45%  { box-shadow: 0 0 0 14px rgba(201,168,76,0.12); }
+  100% { box-shadow: 0 0 0 0px rgba(201,168,76,0); }
+}
+.donate-cards { border-radius: var(--radius-lg); }
+.donate-cards.pulsed { animation: paymentPulse 1.5s ease-out forwards; }
+
+/* ================================================================
    DONATE — LADDER TABS
 ================================================================ */
 .donate-ladder-tabs {

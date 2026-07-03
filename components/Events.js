@@ -38,7 +38,7 @@ export default function Events({ events = [] }) {
         <div className="events-header">
           <span className="section-label">Events & Programmes</span>
           <h2 className="events-title">Where Action Happens</h2>
-          <p className="events-sub">Join us at our events — from sports tournaments to community outreach.</p>
+          <p className="events-sub">Join us at our events, from sports tournaments to community outreach.</p>
         </div>
 
         {upcoming.length > 0 && (

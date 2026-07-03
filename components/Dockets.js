@@ -58,8 +58,8 @@ export default function Dockets() {
             character in ways few other forces can.
           </p>
           <p className="sports-callout-body">
-            For young people in Siaya and beyond, a football pitch is not just a playing field —
-            it is a classroom, a stage, and a lifeline. At Brahams Foundation, Sports is our
+            For young people in Siaya and beyond, a football pitch is not just a playing field.
+            It is a classroom, a stage, and a lifeline. At Brahams Foundation, Sports is our
             entry point into communities, our proof of concept for what belief in young people
             can produce, and our most powerful tool for identifying raw talent that would
             otherwise go unnoticed.

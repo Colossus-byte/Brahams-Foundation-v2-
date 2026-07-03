@@ -50,7 +50,7 @@ export default function EducationSponsor() {
 
             <p className="edu-sponsor-body">
               Brahams Foundation supports vulnerable children through school fees, uniforms,
-              books, mentorship, and academic support — giving them the foundation to build
+              books, mentorship, and academic support. We give them the foundation to build
               a better future.
             </p>
 

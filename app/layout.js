@@ -17,7 +17,7 @@ const outfit = Outfit({
 });
 
 export const metadata = {
-  title: 'Brahams Foundation — Empowering Globally. Uniting. Changing Lives.',
+  title: 'Brahams Foundation: Empowering Globally. Uniting. Changing Lives.',
   description:
     'Brahams Foundation is a globally-focused NGO dedicated to sports, social economic empowerment, girl child empowerment, and education.',
   keywords: [
@@ -39,7 +39,7 @@ export const metadata = {
     locale: 'en_US',
     url: 'https://brahamsfoundation.org',
     siteName: 'Brahams Foundation',
-    title: 'Brahams Foundation — Empowering Globally. Uniting. Changing Lives.',
+    title: 'Brahams Foundation: Empowering Globally. Uniting. Changing Lives.',
     description:
       'Brahams Foundation is a globally-focused NGO dedicated to sports, social economic empowerment, girl child empowerment, and education.',
     images: [
@@ -53,7 +53,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Brahams Foundation — Empowering Globally. Uniting. Changing Lives.',
+    title: 'Brahams Foundation: Empowering Globally. Uniting. Changing Lives.',
     description:
       'Brahams Foundation is a globally-focused NGO dedicated to sports, social economic empowerment, girl child empowerment, and education.',
     images: [

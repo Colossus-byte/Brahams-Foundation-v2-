@@ -59,7 +59,7 @@ export default function Hero({ settings }) {
         <div className="hero-stats-inner">
           {[
             { num: '3', label: 'Core Dockets' },
-            { num: '6+', label: 'Focus Areas' },
+            { num: '5', label: 'Focus Areas' },
             { num: '∞', label: 'Lives to Change' },
             { num: '1', label: 'Global Vision' },
           ].map((s) => (

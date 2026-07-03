@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 const CRYPTO_WALLET = 'TYjtZvpLhAttttQG6opzk8Ye8mjsBFdmec';
 
@@ -20,22 +20,26 @@ const LADDERS = {
         impact: 'Buys a complete school uniform and shoes for one vulnerable child.',
       },
       {
-        label: '$200 Champion',
+        label: '$150 Champion',
         impact: 'Covers one term\'s school fees for a child in public primary education in Siaya County.',
       },
     ],
     major: [
       {
         label: '$500 Benefactor',
-        impact: 'Sponsors a youth athlete\'s full season — training, kit, and competition travel.',
+        impact: 'Sponsors a youth athlete\'s full season: training, kit, and competition travel.',
       },
       {
-        label: '$2,500 Visionary',
+        label: '$1,500 Visionary',
         impact: 'Funds a community environmental drive: tree planting, tools, and facilitation for 100+ residents.',
       },
       {
-        label: '$10,000 Patron',
-        impact: 'Launches a complete education or sports programme — staffing, equipment, and first-year operations.',
+        label: '$5,000 Patron',
+        impact: 'Co-sponsors a youth sports tournament or education workshop reaching 150+ participants in Siaya.',
+      },
+      {
+        label: '$10,000 Luminary',
+        impact: 'Launches a complete education or sports programme, covering staffing, equipment, and first-year operations.',
       },
       {
         label: 'Custom Partner',
@@ -72,7 +76,11 @@ const LADDERS = {
         impact: 'Funds a girl-child empowerment and mentorship workshop for 50 students.',
       },
       {
-        label: 'KES 1,000,000 Patron',
+        label: 'KES 400,000 Patron',
+        impact: 'Co-sponsors a youth sports tournament or education workshop reaching 150+ participants across Ugenya.',
+      },
+      {
+        label: 'KES 1,000,000 Luminary',
         impact: 'Establishes a community resource centre or launches a flagship programme from the ground up.',
       },
       {
@@ -86,17 +94,34 @@ const LADDERS = {
 export default function Donate() {
   const [activeLadder, setActiveLadder] = useState('usd');
   const [activeTier, setActiveTier] = useState('$50 Supporter');
+  const [paymentPulsed, setPaymentPulsed] = useState(false);
   const [copied, setCopied] = useState(false);
   const [donateHref, setDonateHref] = useState('#');
+  const pulseTimer = useRef(null);
 
   useEffect(() => {
     const addr = 'brahamsfoundation2' + '@' + 'gmail' + '.com';
     setDonateHref('mailto:' + addr + '?subject=Donation%20Enquiry');
+    return () => clearTimeout(pulseTimer.current);
   }, []);
 
   const switchLadder = (key) => {
     setActiveLadder(key);
     setActiveTier(LADDERS[key].defaultTier);
+  };
+
+  const selectTier = (label) => {
+    setActiveTier(label);
+    document.getElementById('payment-methods')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setPaymentPulsed(false);
+    // Double rAF ensures the class removal renders before re-adding, restarting the animation
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setPaymentPulsed(true);
+        clearTimeout(pulseTimer.current);
+        pulseTimer.current = setTimeout(() => setPaymentPulsed(false), 1600);
+      });
+    });
   };
 
   const copyWallet = () => {
@@ -146,7 +171,7 @@ export default function Donate() {
                   <button
                     key={t.label}
                     className={`donate-tier${activeTier === t.label ? ' active' : ''}`}
-                    onClick={() => setActiveTier(t.label)}
+                    onClick={() => selectTier(t.label)}
                   >
                     {t.label}
                   </button>
@@ -160,7 +185,7 @@ export default function Donate() {
                   <button
                     key={t.label}
                     className={`donate-tier${activeTier === t.label ? ' active' : ''}`}
-                    onClick={() => setActiveTier(t.label)}
+                    onClick={() => selectTier(t.label)}
                   >
                     {t.label}
                   </button>
@@ -190,8 +215,11 @@ export default function Donate() {
           </div>
         </div>
 
-        {/* ── Payment method cards (unchanged) ── */}
-        <div className="donate-cards">
+        {/* ── Payment method cards ── */}
+        <div
+          id="payment-methods"
+          className={`donate-cards${paymentPulsed ? ' pulsed' : ''}`}
+        >
           {/* KCB Local */}
           <div className="donate-card">
             <span className="donate-card-badge">Local · M-Pesa</span>
@@ -286,7 +314,7 @@ export default function Donate() {
               </ol>
             </div>
             <div className="donate-warning">
-              ⚠️ Only send USDT on the <strong>TRC20 network</strong>. Sending on other networks will result in permanent loss of funds.
+              Only send USDT on the <strong>TRC20 network</strong>. Sending on other networks will result in permanent loss of funds.
             </div>
           </div>
         </div>
