@@ -22,6 +22,7 @@ export default function Nav() {
   const links = [
     { label: 'Mission', href: '#mission' },
     { label: 'Our Work', href: '#dockets' },
+    { label: 'Education', href: '#education' },
     { label: 'Events', href: '#events' },
     { label: 'Impact', href: '#impact' },
     { label: 'Gallery', href: '#gallery' },

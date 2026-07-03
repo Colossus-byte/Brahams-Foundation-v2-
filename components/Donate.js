@@ -4,22 +4,88 @@ import { useState, useEffect } from 'react';
 
 const CRYPTO_WALLET = 'TYjtZvpLhAttttQG6opzk8Ye8mjsBFdmec';
 
-const INDIVIDUAL_TIERS = [
-  { label: '$25 Supporter', impact: 'Funds school supplies for one child for a full term' },
-  { label: '$70 Champion', impact: 'Sponsors a youth athlete\'s training and kit for a month' },
-  { label: '$250 Benefactor', impact: 'Equips a micro-enterprise with startup tools and training' },
-];
-
-const MAJOR_TIERS = [
-  { label: '$1,000 Patron', impact: 'Funds a full community health outreach day' },
-  { label: '$5,000 Visionary', impact: 'Launches a complete programme in a target community' },
-  { label: 'Custom', impact: 'Every amount, big or small, creates lasting change' },
-];
-
-const ALL_TIERS = [...INDIVIDUAL_TIERS, ...MAJOR_TIERS];
+const LADDERS = {
+  usd: {
+    label: 'International',
+    sublabel: 'USD · Card / Wire',
+    flag: '🌍',
+    defaultTier: '$50 Supporter',
+    individual: [
+      {
+        label: '$10 Friend',
+        impact: 'Supplies a child with exercise books, pens, and a ruler for a full school term.',
+      },
+      {
+        label: '$50 Supporter',
+        impact: 'Buys a complete school uniform and shoes for one vulnerable child.',
+      },
+      {
+        label: '$200 Champion',
+        impact: 'Covers one term\'s school fees for a child in public primary education in Siaya County.',
+      },
+    ],
+    major: [
+      {
+        label: '$500 Benefactor',
+        impact: 'Sponsors a youth athlete\'s full season — training, kit, and competition travel.',
+      },
+      {
+        label: '$2,500 Visionary',
+        impact: 'Funds a community environmental drive: tree planting, tools, and facilitation for 100+ residents.',
+      },
+      {
+        label: '$10,000 Patron',
+        impact: 'Launches a complete education or sports programme — staffing, equipment, and first-year operations.',
+      },
+      {
+        label: 'Custom Partner',
+        impact: 'Work with us directly to design a partnership aligned with your mission and giving goals.',
+      },
+    ],
+  },
+  kes: {
+    label: 'Local',
+    sublabel: 'KES · M-Pesa',
+    flag: '🇰🇪',
+    defaultTier: 'KES 5,000 Supporter',
+    individual: [
+      {
+        label: 'KES 1,500 Friend',
+        impact: 'Provides exercise books, pens, and stationery for one child for a full school term.',
+      },
+      {
+        label: 'KES 5,000 Supporter',
+        impact: 'Covers a child\'s school uniform, shoes, and basic hygiene supplies for a year.',
+      },
+      {
+        label: 'KES 15,000 Champion',
+        impact: 'Pays one full term\'s fees at a local public primary school in Ugenya.',
+      },
+    ],
+    major: [
+      {
+        label: 'KES 50,000 Benefactor',
+        impact: 'Equips an entire youth sports team with balls, bibs, cones, and training gear.',
+      },
+      {
+        label: 'KES 150,000 Visionary',
+        impact: 'Funds a girl-child empowerment and mentorship workshop for 50 students.',
+      },
+      {
+        label: 'KES 1,000,000 Patron',
+        impact: 'Establishes a community resource centre or launches a flagship programme from the ground up.',
+      },
+      {
+        label: 'Custom Partner',
+        impact: 'Partner with us to co-design an initiative tailored to your chosen focus area.',
+      },
+    ],
+  },
+};
 
 export default function Donate() {
-  const [activeTier, setActiveTier] = useState('$70 Champion');
+  const [activeLadder, setActiveLadder] = useState('usd');
+  const [activeTier, setActiveTier] = useState('$50 Supporter');
   const [copied, setCopied] = useState(false);
   const [donateHref, setDonateHref] = useState('#');
 
@@ -28,13 +94,20 @@ export default function Donate() {
     setDonateHref('mailto:' + addr + '?subject=Donation%20Enquiry');
   }, []);
 
+  const switchLadder = (key) => {
+    setActiveLadder(key);
+    setActiveTier(LADDERS[key].defaultTier);
+  };
+
   const copyWallet = () => {
     navigator.clipboard.writeText(CRYPTO_WALLET);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const activeTierData = ALL_TIERS.find((t) => t.label === activeTier);
+  const ladder = LADDERS[activeLadder];
+  const allTiers = [...ladder.individual, ...ladder.major];
+  const activeTierData = allTiers.find((t) => t.label === activeTier);
 
   return (
     <section className="donate" id="donate">
@@ -47,11 +120,29 @@ export default function Donate() {
             educate children, and build a better future for all.
           </p>
 
+          {/* ── Ladder toggle ── */}
+          <div className="donate-ladder-tabs">
+            {Object.entries(LADDERS).map(([key, l]) => (
+              <button
+                key={key}
+                className={`donate-ladder-tab${activeLadder === key ? ' active' : ''}`}
+                onClick={() => switchLadder(key)}
+              >
+                <span className="donate-ladder-flag">{l.flag}</span>
+                <span className="donate-ladder-info">
+                  <span className="donate-ladder-name">{l.label}</span>
+                  <span className="donate-ladder-sub">{l.sublabel}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {/* ── Tier groups ── */}
           <div className="donate-tiers">
             <div className="donate-tier-group">
               <span className="donate-tier-label">INDIVIDUAL GIVING</span>
               <div className="donate-tier-row">
-                {INDIVIDUAL_TIERS.map((t) => (
+                {ladder.individual.map((t) => (
                   <button
                     key={t.label}
                     className={`donate-tier${activeTier === t.label ? ' active' : ''}`}
@@ -65,7 +156,7 @@ export default function Donate() {
             <div className="donate-tier-group">
               <span className="donate-tier-label">MAJOR GIVING</span>
               <div className="donate-tier-row">
-                {MAJOR_TIERS.map((t) => (
+                {ladder.major.map((t) => (
                   <button
                     key={t.label}
                     className={`donate-tier${activeTier === t.label ? ' active' : ''}`}
@@ -99,6 +190,7 @@ export default function Donate() {
           </div>
         </div>
 
+        {/* ── Payment method cards (unchanged) ── */}
         <div className="donate-cards">
           {/* KCB Local */}
           <div className="donate-card">

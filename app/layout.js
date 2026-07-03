@@ -19,7 +19,7 @@ const outfit = Outfit({
 export const metadata = {
   title: 'Brahams Foundation — Empowering Globally. Uniting. Changing Lives.',
   description:
-    'Brahams Foundation is a globally-focused NGO dedicated to sports, social economic empowerment, cultural advancement, girl child empowerment, and education.',
+    'Brahams Foundation is a globally-focused NGO dedicated to sports, social economic empowerment, girl child empowerment, and education.',
   keywords: [
     'NGO',
     'Kenya',
@@ -31,7 +31,7 @@ export const metadata = {
     'Ugenya',
     'girl child',
     'disability',
-    'cultural',
+
   ],
   authors: [{ name: 'Brahams Foundation' }],
   openGraph: {
@@ -41,10 +41,10 @@ export const metadata = {
     siteName: 'Brahams Foundation',
     title: 'Brahams Foundation — Empowering Globally. Uniting. Changing Lives.',
     description:
-      'Brahams Foundation is a globally-focused NGO dedicated to sports, social economic empowerment, cultural advancement, girl child empowerment, and education.',
+      'Brahams Foundation is a globally-focused NGO dedicated to sports, social economic empowerment, girl child empowerment, and education.',
     images: [
       {
-        url: 'https://raw.githubusercontent.com/Colossus-byte/Brahams-Foundation/main/logo.jpg',
+        url: 'https://raw.githubusercontent.com/Colossus-byte/Brahams-Foundation-v2-/main/logo.jpg',
         width: 1200,
         height: 630,
         alt: 'Brahams Foundation',
@@ -55,18 +55,18 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Brahams Foundation — Empowering Globally. Uniting. Changing Lives.',
     description:
-      'Brahams Foundation is a globally-focused NGO dedicated to sports, social economic empowerment, cultural advancement, girl child empowerment, and education.',
+      'Brahams Foundation is a globally-focused NGO dedicated to sports, social economic empowerment, girl child empowerment, and education.',
     images: [
-      'https://raw.githubusercontent.com/Colossus-byte/Brahams-Foundation/main/logo.jpg',
+      'https://raw.githubusercontent.com/Colossus-byte/Brahams-Foundation-v2-/main/logo.jpg',
     ],
     creator: '@BrahamsFoundtn',
   },
   icons: {
-    icon: 'https://raw.githubusercontent.com/Colossus-byte/Brahams-Foundation/main/logo.jpg',
+    icon: 'https://raw.githubusercontent.com/Colossus-byte/Brahams-Foundation-v2-/main/logo.jpg',
     shortcut:
-      'https://raw.githubusercontent.com/Colossus-byte/Brahams-Foundation/main/logo.jpg',
+      'https://raw.githubusercontent.com/Colossus-byte/Brahams-Foundation-v2-/main/logo.jpg',
     apple:
-      'https://raw.githubusercontent.com/Colossus-byte/Brahams-Foundation/main/logo.jpg',
+      'https://raw.githubusercontent.com/Colossus-byte/Brahams-Foundation-v2-/main/logo.jpg',
   },
 };
 

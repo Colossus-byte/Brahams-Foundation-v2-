@@ -48,7 +48,7 @@ export default function Mission({ settings }) {
                 <>
                   Brahams Foundation is a globally-focused Kenyan NGO rooted in Ugenya, Siaya County.
                   We champion talent development through sports, advance girl child education and empowerment,
-                  foster cultural pride, and create economic pathways for individuals and communities.
+                  and create economic pathways for individuals and communities.
                   <br /><br />
                   We believe every child, especially girls, deserves access to quality education, safe spaces,
                   and mentorship. Our disability inclusion programmes ensure no one is left behind, while our

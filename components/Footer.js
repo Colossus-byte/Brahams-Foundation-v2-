@@ -27,7 +27,7 @@ export default function Footer() {
             </a>
             <p className="footer-mission">
               A globally-focused Kenyan NGO empowering communities through sports,
-              education, economic empowerment, cultural heritage, and disability inclusion.
+              education, economic empowerment, and disability inclusion.
               Rooted in Ugenya, reaching the world.
             </p>
             <ObfuscatedEmail
@@ -53,7 +53,7 @@ export default function Footer() {
           <div>
             <h4 className="footer-col-title">Our Work</h4>
             <ul className="footer-links">
-              {['Sports', 'Social Economic Empowerment', 'Environmental Stewardship', 'Girl Child Empowerment', 'Disability Inclusion'].map((l) => (
+              {['Sports', 'Social Economic Empowerment', 'Environmental Stewardship'].map((l) => (
                 <li key={l}><a href="#dockets" className="footer-link">{l}</a></li>
               ))}
             </ul>

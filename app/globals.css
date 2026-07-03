@@ -1760,6 +1760,50 @@ ul { list-style: none; }
 }
 
 /* ================================================================
+   DONATE — LADDER TABS
+================================================================ */
+.donate-ladder-tabs {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+.donate-ladder-tab {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 28px;
+  background: rgba(255,255,255,0.04);
+  border: 2px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  transition: var(--transition);
+  cursor: pointer;
+  text-align: left;
+  min-width: 200px;
+}
+.donate-ladder-tab:hover { border-color: var(--gold-border); color: var(--white); }
+.donate-ladder-tab.active { background: var(--gold-muted); border-color: var(--gold); color: var(--white); }
+.donate-ladder-flag { font-size: 24px; flex-shrink: 0; }
+.donate-ladder-info { display: flex; flex-direction: column; gap: 3px; }
+.donate-ladder-name { font-size: 15px; font-weight: 700; line-height: 1; }
+.donate-ladder-sub {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  transition: var(--transition);
+}
+.donate-ladder-tab.active .donate-ladder-sub { color: var(--gold); }
+
+@media (max-width: 480px) {
+  .donate-ladder-tab { min-width: unset; width: 100%; max-width: 300px; }
+}
+
+/* ================================================================
    EDUCATION SPONSORSHIP INITIATIVE
 ================================================================ */
 .edu-sponsor {

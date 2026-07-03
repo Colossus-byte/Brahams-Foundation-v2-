@@ -2,7 +2,7 @@
 
 > Empowering Globally. Uniting. Changing Lives.
 
-A production-ready Next.js 14 website for Brahams Foundation, a Kenyan NGO dedicated to sports talent development, social economic empowerment, cultural advancement, girl child empowerment, and education.
+A production-ready Next.js 14 website for Brahams Foundation, a Kenyan NGO dedicated to sports talent development, social economic empowerment, environmental stewardship, girl child empowerment, and education.
 
 ## Tech Stack
 
