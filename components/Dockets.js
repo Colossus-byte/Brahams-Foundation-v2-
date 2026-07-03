@@ -50,6 +50,26 @@ export default function Dockets() {
           <p className="dockets-sub">Three pillars driving transformation, locally rooted and globally inspired.</p>
         </div>
 
+        {/* Sports flagship callout */}
+        <div className="sports-callout fade-up">
+          <span className="sports-callout-badge">⚽ Flagship Programme · Sports</span>
+          <p className="sports-callout-lead">
+            Sport is the universal language. It crosses borders, breaks barriers, and builds
+            character in ways few other forces can.
+          </p>
+          <p className="sports-callout-body">
+            For young people in Siaya and beyond, a football pitch is not just a playing field —
+            it is a classroom, a stage, and a lifeline. At Brahams Foundation, Sports is our
+            entry point into communities, our proof of concept for what belief in young people
+            can produce, and our most powerful tool for identifying raw talent that would
+            otherwise go unnoticed.
+          </p>
+          <p className="sports-callout-body">
+            Every athlete we develop carries Brahams values of discipline, resilience, and
+            ambition far beyond the pitch.
+          </p>
+        </div>
+
         <div className="dockets-grid">
           {dockets.map((d, i) => (
             <div key={d.num} className="docket-card fade-up" style={{ transitionDelay: `${i * 0.12}s` }}>
