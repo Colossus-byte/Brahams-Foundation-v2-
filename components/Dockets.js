@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import ImagePlaceholder from './ImagePlaceholder';
 
 const dockets = [
   {
@@ -9,6 +8,7 @@ const dockets = [
     title: 'Sports',
     badge: 'Talent Development',
     filename: 'sports-brahams-team.jpg',
+    url: 'https://i.ibb.co/fY9qwpvd/sports-brahams-team.jpg',
     desc: 'Nurturing athletic excellence from grassroots to global stages. We identify, train, and equip young talents across football, athletics, and more, giving youth a competitive edge and a pathway to professional careers.',
   },
   {
@@ -16,6 +16,7 @@ const dockets = [
     title: 'Social Economic Empowerment',
     badge: 'Economic Growth',
     filename: 'community-cleanup.jpg',
+    url: 'https://i.ibb.co/8g6xdmKp/community-cleanup.jpg',
     desc: 'Unlocking sustainable livelihoods through skills training, micro-enterprise support, and financial literacy. We equip communities, especially women and youth, with tools to build economic independence.',
   },
   {
@@ -23,6 +24,7 @@ const dockets = [
     title: 'Environmental Stewardship',
     badge: 'Environmental Conservation',
     filename: 'tree-planting.jpg',
+    url: 'https://i.ibb.co/YJfjSss/tree-planting.jpg',
     desc: 'Championing environmental conservation through tree planting, clean-up drives, and climate education. We equip communities to protect their natural resources and build a greener, more sustainable future.',
   },
 ];
@@ -74,11 +76,7 @@ export default function Dockets() {
           {dockets.map((d, i) => (
             <div key={d.num} className="docket-card fade-up" style={{ transitionDelay: `${i * 0.12}s` }}>
               <div className="docket-img-wrap">
-                {/* Placeholder — replace with <img src={d.filename}> once images are uploaded */}
-                <ImagePlaceholder
-                  label={d.filename}
-                  style={{ position: 'absolute', inset: 0 }}
-                />
+                <img src={d.url} alt={d.title} className="docket-img" />
                 <div className="docket-img-overlay" />
                 <span className="docket-num">{d.num}</span>
                 <span className="docket-badge">{d.badge}</span>

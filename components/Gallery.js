@@ -8,18 +8,18 @@ const STATIC_IMAGES = [
   { url: null, filename: 'sports-action.jpg', cat: 'Sports', caption: 'Sports Action' },
   { url: null, filename: 'education-girls.jpg', cat: 'Education', caption: 'Girl Child Education' },
   { url: null, filename: 'team-disability-outreach.jpg', cat: 'Disability', caption: 'Disability Outreach' },
-  { url: null, filename: 'sports-brahams-team.jpg', cat: 'Sports', caption: 'Brahams Sports Team' },
-  { url: null, filename: 'community-cleanup.jpg', cat: 'Community', caption: 'Community Cleanup' },
+  { url: 'https://i.ibb.co/fY9qwpvd/sports-brahams-team.jpg', filename: 'sports-brahams-team.jpg', cat: 'Sports', caption: 'Brahams Sports Team' },
+  { url: 'https://i.ibb.co/8g6xdmKp/community-cleanup.jpg', filename: 'community-cleanup.jpg', cat: 'Community', caption: 'Community Cleanup' },
   { url: null, filename: 'education-community.jpg', cat: 'Education', caption: 'Community Education' },
   { url: null, filename: 'sports-school.jpg', cat: 'Sports', caption: 'School Sports' },
   { url: null, filename: 'community-outreach.jpg', cat: 'Community', caption: 'Community Outreach' },
-  { url: null, filename: 'tree-planting.jpg', cat: 'Environmental', caption: 'Tree Planting Drive' },
+  { url: 'https://i.ibb.co/YJfjSss/tree-planting.jpg', filename: 'tree-planting.jpg', cat: 'Environmental', caption: 'Tree Planting Drive' },
   { url: null, filename: 'education-primary.jpg', cat: 'Education', caption: 'Primary Education' },
   { url: null, filename: 'sports-team-1.jpg', cat: 'Sports', caption: 'Sports Team 1' },
   { url: null, filename: 'team-leadership.jpg', cat: 'Community', caption: 'Leadership Team' },
   { url: null, filename: 'education-secondary.jpg', cat: 'Education', caption: 'Secondary Education' },
   { url: null, filename: 'sports-team-2.jpg', cat: 'Sports', caption: 'Sports Team 2' },
-  { url: null, filename: 'community-team.jpg', cat: 'Community', caption: 'Community Team' },
+  { url: 'https://i.ibb.co/vvTz2FLH/community-team.jpg', filename: 'community-team.jpg', cat: 'Community', caption: 'Community Team' },
 ];
 
 const FILTER_CATS = ['All', 'Sports', 'Education', 'Community', 'Disability', 'Environmental'];

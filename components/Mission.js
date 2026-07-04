@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import ImagePlaceholder from './ImagePlaceholder';
 
 export default function Mission({ settings }) {
   const sectionRef = useRef(null);
@@ -28,10 +27,10 @@ export default function Mission({ settings }) {
       <div className="container">
         <div className="mission-grid">
           <div className="mission-img-wrap fade-up">
-            {/* Placeholder — replace with <img src="community-team.jpg"> once uploaded */}
-            <ImagePlaceholder
-              label="community-team.jpg"
-              style={{ width: '100%', height: '560px', borderRadius: 'var(--radius-xl)' }}
+            <img
+              src="https://i.ibb.co/vvTz2FLH/community-team.jpg"
+              alt="Community team"
+              className="mission-img"
             />
             <div className="mission-quote-card">
               <span className="mission-quote-mark">"</span>
