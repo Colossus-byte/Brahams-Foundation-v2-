@@ -20,7 +20,7 @@ const STATIC_IMAGES = [
   { src: 'https://i.ibb.co/FkM59sj2/edu-4.jpg', alt: 'Girl Child Education', category: 'education' },
   { src: 'https://i.ibb.co/tMSCgBfL/education-community.jpg', alt: 'Community Education', category: 'education' },
   // Environmental
-  { src: 'https://i.ibb.co/YJfjSss/tree-planting.jpg', alt: 'Tree Planting', category: 'environmental' },
+  { src: null, filename: 'environmental-1.jpg', alt: 'Environmental Activity', category: 'environmental' },
   { src: null, filename: 'environmental-2.jpg', alt: 'Environmental Activity', category: 'environmental' },
   { src: null, filename: 'environmental-3.jpg', alt: 'Environmental Activity', category: 'environmental' },
   { src: null, filename: 'environmental-4.jpg', alt: 'Environmental Activity', category: 'environmental' },
@@ -115,16 +115,6 @@ export default function Gallery({ albums = [] }) {
                 </div>
               </div>
             ))}
-
-            <a
-              href="https://youtube.com/@brahamsfoundationmedia2131"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="gallery-yt-tile"
-            >
-              <span className="gallery-yt-icon">▶</span>
-              <span className="gallery-yt-text">Watch Our Story<br />on YouTube</span>
-            </a>
           </div>
         </div>
       </section>
