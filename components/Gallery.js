@@ -4,33 +4,53 @@ import { useState } from 'react';
 import ImagePlaceholder from './ImagePlaceholder';
 
 const STATIC_IMAGES = [
+  // Sports
   { src: 'https://i.ibb.co/GvnNL8mr/sports-action.jpg', alt: 'Sports Action', category: 'sports' },
   { src: 'https://i.ibb.co/HDY70T3F/sports-team-1.jpg', alt: 'Sports Team', category: 'sports' },
   { src: 'https://i.ibb.co/C5sMc70j/sports-team-2.jpg', alt: 'Sports Team 2', category: 'sports' },
   { src: 'https://i.ibb.co/0jF0R15n/sports-school.jpg', alt: 'School Sports', category: 'sports' },
   { src: null, filename: 'sports-5.jpg', alt: 'Sports Activity', category: 'sports' },
   { src: null, filename: 'sports-6.jpg', alt: 'Sports Activity', category: 'sports' },
+  { src: null, filename: 'sports-7.jpg', alt: 'Sports Activity', category: 'sports' },
+  { src: null, filename: 'sports-8.jpg', alt: 'Sports Activity', category: 'sports' },
+  // Education
+  { src: 'https://i.ibb.co/6RQmrtxt/edu-1.jpg', alt: 'Education Initiative', category: 'education' },
+  { src: 'https://i.ibb.co/gLrhH3KD/edu-2.jpg', alt: 'Education Initiative', category: 'education' },
+  { src: 'https://i.ibb.co/xtChcSqX/edu-3.jpg', alt: 'Education Initiative', category: 'education' },
   { src: 'https://i.ibb.co/FkM59sj2/edu-4.jpg', alt: 'Girl Child Education', category: 'education' },
   { src: 'https://i.ibb.co/tMSCgBfL/education-community.jpg', alt: 'Community Education', category: 'education' },
-  { src: null, filename: 'education-3.jpg', alt: 'Education Activity', category: 'education' },
-  { src: null, filename: 'education-4.jpg', alt: 'Education Activity', category: 'education' },
+  // Environmental
+  { src: 'https://i.ibb.co/YJfjSss/tree-planting.jpg', alt: 'Tree Planting', category: 'environmental' },
+  { src: null, filename: 'environmental-2.jpg', alt: 'Environmental Activity', category: 'environmental' },
+  { src: null, filename: 'environmental-3.jpg', alt: 'Environmental Activity', category: 'environmental' },
+  { src: null, filename: 'environmental-4.jpg', alt: 'Environmental Activity', category: 'environmental' },
+  { src: null, filename: 'environmental-5.jpg', alt: 'Environmental Activity', category: 'environmental' },
+  // Disability
   { src: 'https://i.ibb.co/d0MsbSrD/team-disability-outreach.jpg', alt: 'Disability Outreach', category: 'disability' },
-  { src: null, filename: 'disability-2.jpg', alt: 'Disability Inclusion', category: 'disability' },
-  { src: null, filename: 'environmental-1.jpg', alt: 'Tree Planting', category: 'environmental' },
-  { src: null, filename: 'environmental-2.jpg', alt: 'Conservation Work', category: 'environmental' },
-  { src: null, filename: 'environmental-3.jpg', alt: 'Green Initiative', category: 'environmental' },
-  { src: null, filename: 'women-1.jpg', alt: 'Women Empowerment', category: 'women' },
-  { src: null, filename: 'women-2.jpg', alt: 'Women Empowerment', category: 'women' },
-  { src: null, filename: 'health-1.jpg', alt: 'Health Programme', category: 'health' },
-  { src: null, filename: 'health-2.jpg', alt: 'Health Programme', category: 'health' },
+  // Girl Child
+  { src: 'https://i.ibb.co/FkM59sj2/edu-4.jpg', alt: 'Girl Child Education', category: 'girlchild' },
+  { src: 'https://i.ibb.co/tMSCgBfL/education-community.jpg', alt: 'Girl Child Empowerment', category: 'girlchild' },
+  { src: null, filename: 'girlchild-3.jpg', alt: 'Girl Child Initiative', category: 'girlchild' },
+  // Community
   { src: null, filename: 'community-1.jpg', alt: 'Community Outreach', category: 'community' },
   { src: null, filename: 'community-2.jpg', alt: 'Community Outreach', category: 'community' },
+  { src: null, filename: 'community-3.jpg', alt: 'Community Outreach', category: 'community' },
+  { src: null, filename: 'community-4.jpg', alt: 'Community Outreach', category: 'community' },
+  { src: null, filename: 'community-5.jpg', alt: 'Community Outreach', category: 'community' },
 ];
 
-const FILTER_CATS = ['All', 'Sports', 'Education', 'Community', 'Health', 'Women', 'Disability', 'Environmental'];
+const FILTER_CATS = [
+  { label: 'All', value: 'all' },
+  { label: 'Sports', value: 'sports' },
+  { label: 'Education', value: 'education' },
+  { label: 'Environmental', value: 'environmental' },
+  { label: 'Disability', value: 'disability' },
+  { label: 'Girl Child', value: 'girlchild' },
+  { label: 'Community', value: 'community' },
+];
 
 export default function Gallery({ albums = [] }) {
-  const [activeCat, setActiveCat] = useState('All');
+  const [activeCat, setActiveCat] = useState('all');
   const [lightboxIdx, setLightboxIdx] = useState(null);
 
   // Sanity album images come first (real URLs from cdn.sanity.io)
@@ -45,9 +65,9 @@ export default function Gallery({ albums = [] }) {
 
   const allImages = [...sanityImages, ...STATIC_IMAGES];
 
-  const filtered = activeCat === 'All'
+  const filtered = activeCat === 'all'
     ? allImages
-    : allImages.filter((img) => img.category === activeCat.toLowerCase());
+    : allImages.filter((img) => img.category === activeCat);
 
   const displayImages = filtered;
 
@@ -69,11 +89,11 @@ export default function Gallery({ albums = [] }) {
           <div className="gallery-filters">
             {FILTER_CATS.map((cat) => (
               <button
-                key={cat}
-                className={`gallery-filter-btn${activeCat === cat ? ' active' : ''}`}
-                onClick={() => setActiveCat(cat)}
+                key={cat.value}
+                className={`gallery-filter-btn${activeCat === cat.value ? ' active' : ''}`}
+                onClick={() => setActiveCat(cat.value)}
               >
-                {cat}
+                {cat.label}
               </button>
             ))}
           </div>
