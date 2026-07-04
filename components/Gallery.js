@@ -28,8 +28,8 @@ const STATIC_IMAGES = [
   // Disability
   { src: 'https://i.ibb.co/d0MsbSrD/team-disability-outreach.jpg', alt: 'Disability Outreach', category: 'disability' },
   // Girl Child
-  { src: 'https://i.ibb.co/FkM59sj2/edu-4.jpg', alt: 'Girl Child Education', category: 'girlchild' },
-  { src: 'https://i.ibb.co/tMSCgBfL/education-community.jpg', alt: 'Girl Child Empowerment', category: 'girlchild' },
+  { src: 'https://i.ibb.co/gLrhH3KD/edu-2.jpg', alt: 'Girl Child Education', category: 'girlchild' },
+  { src: 'https://i.ibb.co/xtChcSqX/edu-3.jpg', alt: 'Girl Child Empowerment', category: 'girlchild' },
   { src: null, filename: 'girlchild-3.jpg', alt: 'Girl Child Initiative', category: 'girlchild' },
   // Community
   { src: null, filename: 'community-1.jpg', alt: 'Community Outreach', category: 'community' },
