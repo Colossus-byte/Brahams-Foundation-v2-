@@ -9,7 +9,7 @@ const STATIC_IMAGES = [
   { src: 'https://i.ibb.co/HDY70T3F/sports-team-1.jpg', alt: 'Sports Team', category: 'sports' },
   { src: 'https://i.ibb.co/C5sMc70j/sports-team-2.jpg', alt: 'Sports Team 2', category: 'sports' },
   { src: 'https://i.ibb.co/0jF0R15n/sports-school.jpg', alt: 'School Sports', category: 'sports' },
-  { src: null, filename: 'sports-5.jpg', alt: 'Sports Activity', category: 'sports' },
+  { src: 'https://i.ibb.co/s9kJM2nr/sports-5.jpg', filename: 'sports-5.jpg', alt: 'Sports Activity', category: 'sports' },
   { src: null, filename: 'sports-6.jpg', alt: 'Sports Activity', category: 'sports' },
   { src: null, filename: 'sports-7.jpg', alt: 'Sports Activity', category: 'sports' },
   { src: null, filename: 'sports-8.jpg', alt: 'Sports Activity', category: 'sports' },
@@ -20,7 +20,7 @@ const STATIC_IMAGES = [
   { src: 'https://i.ibb.co/FkM59sj2/edu-4.jpg', alt: 'Girl Child Education', category: 'education' },
   { src: 'https://i.ibb.co/tMSCgBfL/education-community.jpg', alt: 'Community Education', category: 'education' },
   // Environmental
-  { src: null, filename: 'environmental-1.jpg', alt: 'Environmental Activity', category: 'environmental' },
+  { src: 'https://i.ibb.co/jPGs0JCM/environmental-1.jpg', filename: 'environmental-1.jpg', alt: 'Environmental Activity', category: 'environmental' },
   { src: null, filename: 'environmental-2.jpg', alt: 'Environmental Activity', category: 'environmental' },
   { src: null, filename: 'environmental-3.jpg', alt: 'Environmental Activity', category: 'environmental' },
   { src: null, filename: 'environmental-4.jpg', alt: 'Environmental Activity', category: 'environmental' },
@@ -32,9 +32,9 @@ const STATIC_IMAGES = [
   // Girl Child
   { src: 'https://i.ibb.co/gLrhH3KD/edu-2.jpg', alt: 'Girl Child Education', category: 'girlchild' },
   { src: 'https://i.ibb.co/xtChcSqX/edu-3.jpg', alt: 'Girl Child Empowerment', category: 'girlchild' },
-  { src: null, filename: 'girlchild-3.jpg', alt: 'Girl Child Initiative', category: 'girlchild' },
+  { src: 'https://i.ibb.co/svNQKBZT/girlchild-3.jpg', filename: 'girlchild-3.jpg', alt: 'Girl Child Initiative', category: 'girlchild' },
   // Community
-  { src: null, filename: 'community-1.jpg', alt: 'Community Outreach', category: 'community' },
+  { src: 'https://i.ibb.co/k2KKQJHh/community-1.jpg', filename: 'community-1.jpg', alt: 'Community Outreach', category: 'community' },
   { src: null, filename: 'community-2.jpg', alt: 'Community Outreach', category: 'community' },
   { src: null, filename: 'community-3.jpg', alt: 'Community Outreach', category: 'community' },
   { src: null, filename: 'community-4.jpg', alt: 'Community Outreach', category: 'community' },
