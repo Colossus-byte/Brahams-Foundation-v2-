@@ -4,24 +4,30 @@ import { useState } from 'react';
 import ImagePlaceholder from './ImagePlaceholder';
 
 const STATIC_IMAGES = [
-  { url: 'https://i.ibb.co/GvnNL8mr/sports-action.jpg', filename: 'sports-action.jpg', cat: 'Sports', caption: 'Sports Action' },
-  { url: 'https://i.ibb.co/FkM59sj2/edu-4.jpg', filename: 'education-girls.jpg', cat: 'Education', caption: 'Girl Child Education' },
-  { url: 'https://i.ibb.co/d0MsbSrD/team-disability-outreach.jpg', filename: 'team-disability-outreach.jpg', cat: 'Disability', caption: 'Disability Outreach' },
-  { url: null, filename: null, cat: 'Sports', caption: null },
-  { url: null, filename: null, cat: 'Community', caption: null },
-  { url: 'https://i.ibb.co/tMSCgBfL/education-community.jpg', filename: 'education-community.jpg', cat: 'Education', caption: 'Community Education' },
-  { url: 'https://i.ibb.co/0jF0R15n/sports-school.jpg', filename: 'sports-school.jpg', cat: 'Sports', caption: 'School Sports' },
-  { url: null, filename: null, cat: 'Community', caption: null },
-  { url: null, filename: null, cat: 'Environmental', caption: null },
-  { url: null, filename: null, cat: 'Education', caption: null },
-  { url: 'https://i.ibb.co/HDY70T3F/sports-team-1.jpg', filename: 'sports-team-1.jpg', cat: 'Sports', caption: 'Sports Team 1' },
-  { url: null, filename: null, cat: 'Community', caption: null },
-  { url: null, filename: null, cat: 'Education', caption: null },
-  { url: 'https://i.ibb.co/C5sMc70j/sports-team-2.jpg', filename: 'sports-team-2.jpg', cat: 'Sports', caption: 'Sports Team 2' },
-  { url: null, filename: null, cat: 'Community', caption: null },
+  { src: 'https://i.ibb.co/GvnNL8mr/sports-action.jpg', alt: 'Sports Action', category: 'sports' },
+  { src: 'https://i.ibb.co/HDY70T3F/sports-team-1.jpg', alt: 'Sports Team', category: 'sports' },
+  { src: 'https://i.ibb.co/C5sMc70j/sports-team-2.jpg', alt: 'Sports Team 2', category: 'sports' },
+  { src: 'https://i.ibb.co/0jF0R15n/sports-school.jpg', alt: 'School Sports', category: 'sports' },
+  { src: null, filename: 'sports-5.jpg', alt: 'Sports Activity', category: 'sports' },
+  { src: null, filename: 'sports-6.jpg', alt: 'Sports Activity', category: 'sports' },
+  { src: 'https://i.ibb.co/FkM59sj2/edu-4.jpg', alt: 'Girl Child Education', category: 'education' },
+  { src: 'https://i.ibb.co/tMSCgBfL/education-community.jpg', alt: 'Community Education', category: 'education' },
+  { src: null, filename: 'education-3.jpg', alt: 'Education Activity', category: 'education' },
+  { src: null, filename: 'education-4.jpg', alt: 'Education Activity', category: 'education' },
+  { src: 'https://i.ibb.co/d0MsbSrD/team-disability-outreach.jpg', alt: 'Disability Outreach', category: 'disability' },
+  { src: null, filename: 'disability-2.jpg', alt: 'Disability Inclusion', category: 'disability' },
+  { src: null, filename: 'environmental-1.jpg', alt: 'Tree Planting', category: 'environmental' },
+  { src: null, filename: 'environmental-2.jpg', alt: 'Conservation Work', category: 'environmental' },
+  { src: null, filename: 'environmental-3.jpg', alt: 'Green Initiative', category: 'environmental' },
+  { src: null, filename: 'women-1.jpg', alt: 'Women Empowerment', category: 'women' },
+  { src: null, filename: 'women-2.jpg', alt: 'Women Empowerment', category: 'women' },
+  { src: null, filename: 'health-1.jpg', alt: 'Health Programme', category: 'health' },
+  { src: null, filename: 'health-2.jpg', alt: 'Health Programme', category: 'health' },
+  { src: null, filename: 'community-1.jpg', alt: 'Community Outreach', category: 'community' },
+  { src: null, filename: 'community-2.jpg', alt: 'Community Outreach', category: 'community' },
 ];
 
-const FILTER_CATS = ['All', 'Sports', 'Education', 'Community', 'Disability', 'Environmental'];
+const FILTER_CATS = ['All', 'Sports', 'Education', 'Community', 'Health', 'Women', 'Disability', 'Environmental'];
 
 export default function Gallery({ albums = [] }) {
   const [activeCat, setActiveCat] = useState('All');
@@ -30,20 +36,20 @@ export default function Gallery({ albums = [] }) {
   // Sanity album images come first (real URLs from cdn.sanity.io)
   const sanityImages = albums.flatMap((album) =>
     (album.photos || []).map((p) => ({
-      url: p.image?.asset?.url || null,
+      src: p.image?.asset?.url || null,
       filename: null,
-      cat: album.category || 'All',
-      caption: p.caption || album.title,
-    })).filter((p) => p.url)
+      alt: p.caption || album.title,
+      category: (album.category || 'all').toLowerCase(),
+    })).filter((p) => p.src)
   );
 
   const allImages = [...sanityImages, ...STATIC_IMAGES];
 
   const filtered = activeCat === 'All'
     ? allImages
-    : allImages.filter((img) => img.cat === activeCat);
+    : allImages.filter((img) => img.category === activeCat.toLowerCase());
 
-  const displayImages = filtered.slice(0, 14);
+  const displayImages = filtered;
 
   const openLightbox = (idx) => setLightboxIdx(idx);
   const closeLightbox = () => setLightboxIdx(null);
@@ -74,12 +80,11 @@ export default function Gallery({ albums = [] }) {
 
           <div className="gallery-masonry">
             {displayImages.map((img, i) => (
-              <div key={`${img.filename || img.url}-${i}`} className="gallery-item" onClick={() => openLightbox(i)}>
-                {img.url ? (
-                  <img src={img.url} alt={img.caption || 'Gallery photo'} className="gallery-item-img" />
+              <div key={`${img.filename || img.src}-${i}`} className="gallery-item" onClick={() => openLightbox(i)}>
+                {img.src ? (
+                  <img src={img.src} alt={img.alt || 'Gallery photo'} className="gallery-item-img" />
                 ) : (
                   <ImagePlaceholder
-                    label={img.filename}
                     style={{ position: 'absolute', inset: 0 }}
                   />
                 )}
@@ -106,16 +111,15 @@ export default function Gallery({ albums = [] }) {
         <div className="lightbox" onClick={closeLightbox}>
           <button className="lightbox-close" onClick={closeLightbox}>✕</button>
           <button className="lightbox-nav lightbox-prev" onClick={(e) => { e.stopPropagation(); prevImg(); }}>‹</button>
-          {displayImages[lightboxIdx].url ? (
+          {displayImages[lightboxIdx].src ? (
             <img
-              src={displayImages[lightboxIdx].url}
-              alt={displayImages[lightboxIdx].caption || ''}
+              src={displayImages[lightboxIdx].src}
+              alt={displayImages[lightboxIdx].alt || ''}
               className="lightbox-img"
               onClick={(e) => e.stopPropagation()}
             />
           ) : (
             <ImagePlaceholder
-              label={displayImages[lightboxIdx].filename || displayImages[lightboxIdx].caption}
               style={{ width: '600px', height: '420px', maxWidth: '88vw', borderRadius: 'var(--radius)' }}
               onClick={(e) => e.stopPropagation()}
             />
