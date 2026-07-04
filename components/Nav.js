@@ -32,7 +32,7 @@ export default function Nav() {
         <div className="nav-inner">
           <a href="#" className="nav-logo">
             <img
-              src="https://raw.githubusercontent.com/Colossus-byte/Brahams-Foundation-v2-/main/logo.jpg"
+              src="https://i.ibb.co/Qv2gQD4r/logo.jpg"
               alt="Brahams Foundation"
               className="nav-logo-img"
             />

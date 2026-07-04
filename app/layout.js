@@ -44,7 +44,7 @@ export const metadata = {
       'Brahams Foundation is a globally-focused NGO dedicated to sports, social economic empowerment, girl child empowerment, and education.',
     images: [
       {
-        url: 'https://raw.githubusercontent.com/Colossus-byte/Brahams-Foundation-v2-/main/logo.jpg',
+        url: 'https://i.ibb.co/Qv2gQD4r/logo.jpg',
         width: 1200,
         height: 630,
         alt: 'Brahams Foundation',
@@ -57,16 +57,16 @@ export const metadata = {
     description:
       'Brahams Foundation is a globally-focused NGO dedicated to sports, social economic empowerment, girl child empowerment, and education.',
     images: [
-      'https://raw.githubusercontent.com/Colossus-byte/Brahams-Foundation-v2-/main/logo.jpg',
+      'https://i.ibb.co/Qv2gQD4r/logo.jpg',
     ],
     creator: '@BrahamsFoundtn',
   },
   icons: {
-    icon: 'https://raw.githubusercontent.com/Colossus-byte/Brahams-Foundation-v2-/main/logo.jpg',
+    icon: 'https://i.ibb.co/Qv2gQD4r/logo.jpg',
     shortcut:
-      'https://raw.githubusercontent.com/Colossus-byte/Brahams-Foundation-v2-/main/logo.jpg',
+      'https://i.ibb.co/Qv2gQD4r/logo.jpg',
     apple:
-      'https://raw.githubusercontent.com/Colossus-byte/Brahams-Foundation-v2-/main/logo.jpg',
+      'https://i.ibb.co/Qv2gQD4r/logo.jpg',
   },
 };
 

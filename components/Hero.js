@@ -39,7 +39,7 @@ export default function Hero({ settings }) {
         <div className="hero-emblem">
           <div className="hero-emblem-ring">
             <img
-              src="https://raw.githubusercontent.com/Colossus-byte/Brahams-Foundation-v2-/main/logo.jpg"
+              src="https://i.ibb.co/Qv2gQD4r/logo.jpg"
               alt="Brahams Foundation"
               style={{
                 width: '200px',
