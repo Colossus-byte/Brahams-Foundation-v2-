@@ -337,10 +337,8 @@ ul { list-style: none; }
 }
 .hero-emblem-ring {
   position: relative;
-  width: 320px;
-  height: 320px;
-  padding: 24px;
-  box-sizing: border-box;
+  width: 280px;
+  height: 280px;
   display: flex;
   align-items: center;
   justify-content: center;
