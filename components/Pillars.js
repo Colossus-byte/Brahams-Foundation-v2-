@@ -37,7 +37,7 @@ const pillars = [
 
 export default function Pillars() {
   const ref = useRef(null);
-  const [activeIdx, setActiveIdx] = useState(null);
+  const [openStates, setOpenStates] = useState(() => pillars.map(() => false));
 
   useEffect(() => {
     const els = ref.current?.querySelectorAll('.fade-up');
@@ -50,8 +50,7 @@ export default function Pillars() {
     return () => observer.disconnect();
   }, []);
 
-  const toggle = (i) => setActiveIdx((cur) => (cur === i ? null : i));
-  const active = activeIdx !== null ? pillars[activeIdx] : null;
+  const toggle = (i) => setOpenStates((prev) => prev.map((v, idx) => (idx === i ? !v : v)));
 
   return (
     <section className="pillars" id="pillars" ref={ref}>
@@ -70,43 +69,38 @@ export default function Pillars() {
 
         <div className="pillars-grid fade-up" style={{ transitionDelay: '0.2s' }}>
           {pillars.map((p, i) => (
-            <button
-              key={p.name}
-              type="button"
-              className={`pillar-item${activeIdx === i ? ' active' : ''}`}
-              onClick={() => toggle(i)}
-              aria-expanded={activeIdx === i}
-            >
-              <div className="pillar-icon">{p.icon}</div>
-              <h3 className="pillar-name">{p.name}</h3>
-            </button>
-          ))}
-        </div>
-
-        <div className={`pillar-detail-wrap${active ? ' open' : ''}`}>
-          {active && (
-            <div className="pillar-detail">
+            <div key={p.name} className="pillar-item-wrap">
               <button
                 type="button"
-                className="pillar-detail-close"
-                onClick={() => setActiveIdx(null)}
-                aria-label="Close"
+                className={`pillar-item${openStates[i] ? ' active' : ''}`}
+                onClick={() => toggle(i)}
+                aria-expanded={openStates[i]}
               >
-                ✕
+                <div className="pillar-icon">{p.icon}</div>
+                <h3 className="pillar-name">{p.name}</h3>
               </button>
-              <div className="pillar-detail-head">
-                <span className="pillar-detail-icon">{active.icon}</span>
-                <div>
-                  <h4 className="pillar-detail-name">{active.name}</h4>
-                  <span className={`pillar-status${active.status === 'ACTIVE' ? ' active' : ' soon'}`}>
-                    {active.status}
+
+              <div className={`pillar-detail-wrap${openStates[i] ? ' open' : ''}`}>
+                <div className="pillar-detail">
+                  <button
+                    type="button"
+                    className="pillar-detail-close"
+                    onClick={() => toggle(i)}
+                    aria-label="Close"
+                  >
+                    ✕
+                  </button>
+                  <span className="pillar-detail-icon">{p.icon}</span>
+                  <h4 className="pillar-detail-name">{p.name}</h4>
+                  <span className={`pillar-status${p.status === 'ACTIVE' ? ' active' : ' soon'}`}>
+                    {p.status}
                   </span>
+                  <p className="pillar-detail-text">{p.desc}</p>
+                  <a href="#donate" className="btn-primary pillar-detail-cta">Support This Initiative</a>
                 </div>
               </div>
-              <p className="pillar-detail-text">{active.desc}</p>
-              <a href="#donate" className="btn-primary pillar-detail-cta">Support This Initiative</a>
             </div>
-          )}
+          ))}
         </div>
       </div>
     </section>

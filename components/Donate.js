@@ -297,7 +297,7 @@ export default function Donate() {
               <span className="donate-card-val">USDT</span>
             </div>
             <div className="donate-wallet">
-              <span style={{ fontSize: '11px', wordBreak: 'break-all', fontFamily: 'var(--font-outfit)', fontWeight: 700, color: '#ffffff' }}>
+              <span style={{ fontSize: '1.1rem', wordBreak: 'break-all', fontFamily: 'var(--font-outfit)', fontWeight: 800, color: '#ffffff', letterSpacing: '0.05em' }}>
                 {CRYPTO_WALLET}
               </span>
               <button className="donate-copy-btn" onClick={copyWallet}>

@@ -220,8 +220,10 @@ ul { list-style: none; }
   z-index: 999;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 36px;
+  padding: 120px 24px 60px;
+  overflow-y: auto;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.4s ease;
@@ -646,7 +648,14 @@ ul { list-style: none; }
   border: 1px solid rgba(255,255,255,0.06);
   border-radius: var(--radius-xl);
   overflow: hidden;
+  align-items: start;
 }
+.pillar-item-wrap {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.pillar-item-wrap:last-child { border-right: none; }
 .pillar-item {
   display: flex;
   flex-direction: column;
@@ -655,7 +664,6 @@ ul { list-style: none; }
   padding: 44px 24px;
   background: var(--navy-light);
   border: none;
-  border-right: 1px solid rgba(255,255,255,0.06);
   transition: var(--transition);
   position: relative;
   overflow: hidden;
@@ -663,7 +671,6 @@ ul { list-style: none; }
   font-family: inherit;
   cursor: pointer;
 }
-.pillar-item:last-child { border-right: none; }
 .pillar-item::before {
   content: '';
   position: absolute;
@@ -690,60 +697,58 @@ ul { list-style: none; }
   line-height: 1.25;
 }
 
+/* Each card's expand panel is nested directly beneath it, not shared across the row */
 .pillar-detail-wrap {
   max-height: 0;
   opacity: 0;
   overflow: hidden;
-  transition: max-height 0.5s ease, opacity 0.4s ease, margin-top 0.4s ease;
+  background: var(--navy-light);
+  transition: max-height 0.5s ease, opacity 0.4s ease;
 }
 .pillar-detail-wrap.open {
-  max-height: 520px;
+  max-height: 700px;
   opacity: 1;
-  margin-top: 32px;
+  border-top: 2px solid var(--gold-border);
 }
 .pillar-detail {
   position: relative;
-  background: var(--navy-light);
-  border: 1px solid var(--gold-border);
-  border-radius: var(--radius-xl);
-  padding: 40px 48px 40px 40px;
-}
-.pillar-detail-head {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 18px;
-  margin-bottom: 20px;
+  text-align: center;
+  padding: 28px 22px 32px;
 }
-.pillar-detail-icon { font-size: 32px; flex-shrink: 0; }
+.pillar-detail-icon { font-size: 28px; margin-bottom: 10px; }
 .pillar-detail-name {
   font-family: var(--font-serif);
-  font-size: 22px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--white);
   margin-bottom: 8px;
 }
 .pillar-status {
   display: inline-block;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.3px;
   text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 20px;
+  margin-bottom: 14px;
 }
 .pillar-status.active { background: rgba(88,196,130,0.15); color: #6fdc9a; border: 1px solid rgba(88,196,130,0.4); }
 .pillar-status.soon { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid var(--gold-border); }
 .pillar-detail-close {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: 10px;
+  right: 10px;
   background: transparent;
   border: none;
   color: var(--text-muted);
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -751,8 +756,8 @@ ul { list-style: none; }
   transition: var(--transition);
 }
 .pillar-detail-close:hover { background: rgba(255,255,255,0.08); color: var(--white); }
-.pillar-detail-text { font-size: 16px; line-height: 1.75; color: var(--text-muted); margin-bottom: 24px; max-width: 640px; }
-.pillar-detail-cta { display: inline-flex; }
+.pillar-detail-text { font-size: 13.5px; line-height: 1.65; color: var(--text-muted); margin-bottom: 18px; }
+.pillar-detail-cta { display: inline-flex; font-size: 13px; padding: 10px 20px; }
 
 /* ================================================================
    EVENTS
@@ -1507,7 +1512,7 @@ ul { list-style: none; }
 }
 .donate-card-row:last-of-type { border-bottom: none; }
 .donate-card-key { color: rgba(255,255,255,0.7); font-weight: 500; }
-.donate-card-val { color: #ffffff; font-weight: 700; font-family: var(--font-serif); font-size: 16px; text-align: right; }
+.donate-card-val { color: #ffffff; font-weight: 800; font-family: var(--font-serif); font-size: 1.1rem; letter-spacing: 0.05em; text-align: right; }
 .donate-card-steps {
   margin-top: 20px;
   padding: 16px;
@@ -1808,7 +1813,7 @@ ul { list-style: none; }
   .dockets-grid { grid-template-columns: 1fr; }
   .dockets-grid .docket-card:last-child { grid-column: auto; }
   .pillars-grid { grid-template-columns: repeat(2, 1fr); }
-  .pillar-item:nth-child(5) { grid-column: 1 / -1; }
+  .pillar-item-wrap:nth-child(5) { grid-column: 1 / -1; }
   .events-grid { grid-template-columns: 1fr; }
   .event-card.featured { grid-column: auto; }
   .impact-stats-grid { grid-template-columns: 1fr 1fr; }
@@ -1828,8 +1833,8 @@ ul { list-style: none; }
 
 @media (max-width: 480px) {
   .pillars-grid { grid-template-columns: 1fr; }
-  .pillar-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
-  .pillar-item:last-child { border-bottom: none; }
+  .pillar-item-wrap { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .pillar-item-wrap:last-child { border-bottom: none; }
   .impact-stats-grid { grid-template-columns: 1fr; }
   .team-members-grid { grid-template-columns: 1fr; }
 }
