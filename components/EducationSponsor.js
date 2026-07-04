@@ -14,7 +14,6 @@ const PHOTOS = [
   { filename: 'edu-1.jpg', url: 'https://i.ibb.co/6RQmrtxt/edu-1.jpg', alt: 'Children attending class' },
   { filename: 'edu-2.jpg', url: 'https://i.ibb.co/gLrhH3KD/edu-2.jpg', alt: 'Students with books and uniforms' },
   { filename: 'edu-3.jpg', url: 'https://i.ibb.co/xtChcSqX/edu-3.jpg', alt: 'School outreach programme' },
-  { filename: 'edu-4.jpg', url: 'https://i.ibb.co/FkM59sj2/edu-4.jpg', alt: 'Community education partnership' },
 ];
 
 export default function EducationSponsor() {

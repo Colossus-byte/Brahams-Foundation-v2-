@@ -3,22 +3,21 @@
 import { useState } from 'react';
 import ImagePlaceholder from './ImagePlaceholder';
 
-// url is null until images are uploaded to GitHub — filename is the reference
 const STATIC_IMAGES = [
-  { url: null, filename: 'sports-action.jpg', cat: 'Sports', caption: 'Sports Action' },
-  { url: null, filename: 'education-girls.jpg', cat: 'Education', caption: 'Girl Child Education' },
-  { url: null, filename: 'team-disability-outreach.jpg', cat: 'Disability', caption: 'Disability Outreach' },
+  { url: 'https://i.ibb.co/GvnNL8mr/sports-action.jpg', filename: 'sports-action.jpg', cat: 'Sports', caption: 'Sports Action' },
+  { url: 'https://i.ibb.co/FkM59sj2/edu-4.jpg', filename: 'education-girls.jpg', cat: 'Education', caption: 'Girl Child Education' },
+  { url: 'https://i.ibb.co/d0MsbSrD/team-disability-outreach.jpg', filename: 'team-disability-outreach.jpg', cat: 'Disability', caption: 'Disability Outreach' },
   { url: 'https://i.ibb.co/fY9qwpvd/sports-brahams-team.jpg', filename: 'sports-brahams-team.jpg', cat: 'Sports', caption: 'Brahams Sports Team' },
   { url: 'https://i.ibb.co/8g6xdmKp/community-cleanup.jpg', filename: 'community-cleanup.jpg', cat: 'Community', caption: 'Community Cleanup' },
-  { url: null, filename: 'education-community.jpg', cat: 'Education', caption: 'Community Education' },
-  { url: null, filename: 'sports-school.jpg', cat: 'Sports', caption: 'School Sports' },
-  { url: null, filename: 'community-outreach.jpg', cat: 'Community', caption: 'Community Outreach' },
+  { url: 'https://i.ibb.co/tMSCgBfL/education-community.jpg', filename: 'education-community.jpg', cat: 'Education', caption: 'Community Education' },
+  { url: 'https://i.ibb.co/0jF0R15n/sports-school.jpg', filename: 'sports-school.jpg', cat: 'Sports', caption: 'School Sports' },
+  { url: 'https://i.ibb.co/tMSCgBfL/education-community.jpg', filename: 'community-outreach.jpg', cat: 'Community', caption: 'Community Outreach' },
   { url: 'https://i.ibb.co/YJfjSss/tree-planting.jpg', filename: 'tree-planting.jpg', cat: 'Environmental', caption: 'Tree Planting Drive' },
-  { url: null, filename: 'education-primary.jpg', cat: 'Education', caption: 'Primary Education' },
-  { url: null, filename: 'sports-team-1.jpg', cat: 'Sports', caption: 'Sports Team 1' },
+  { url: 'https://i.ibb.co/gLrhH3KD/edu-2.jpg', filename: 'education-primary.jpg', cat: 'Education', caption: 'Primary Education' },
+  { url: 'https://i.ibb.co/HDY70T3F/sports-team-1.jpg', filename: 'sports-team-1.jpg', cat: 'Sports', caption: 'Sports Team 1' },
   { url: 'https://i.ibb.co/SwrkcGsq/team-leadership.jpg', filename: 'team-leadership.jpg', cat: 'Community', caption: 'Leadership Team' },
-  { url: null, filename: 'education-secondary.jpg', cat: 'Education', caption: 'Secondary Education' },
-  { url: null, filename: 'sports-team-2.jpg', cat: 'Sports', caption: 'Sports Team 2' },
+  { url: 'https://i.ibb.co/xtChcSqX/edu-3.jpg', filename: 'education-secondary.jpg', cat: 'Education', caption: 'Secondary Education' },
+  { url: 'https://i.ibb.co/C5sMc70j/sports-team-2.jpg', filename: 'sports-team-2.jpg', cat: 'Sports', caption: 'Sports Team 2' },
   { url: 'https://i.ibb.co/vvTz2FLH/community-team.jpg', filename: 'community-team.jpg', cat: 'Community', caption: 'Community Team' },
 ];
 

@@ -2073,17 +2073,15 @@ ul { list-style: none; }
 }
 
 /*
-  Uniform 2x2 photo grid:
-  ┌──────────┬──────────┐
-  │  slot 1  │  slot 2  │  row 1
-  ├──────────┼──────────┤
-  │  slot 3  │  slot 4  │  row 2
-  └──────────┴──────────┘
+  Uniform 3-column photo grid:
+  ┌────────┬────────┬────────┐
+  │ slot 1 │ slot 2 │ slot 3 │  row 1
+  └────────┴────────┴────────┘
 */
 .edu-photo-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 210px 210px;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 220px;
   gap: 14px;
 }
 
@@ -2097,7 +2095,7 @@ ul { list-style: none; }
 /* Gold badge overlaid on the mosaic */
 .edu-photo-badge {
   position: absolute;
-  bottom: 184px;
+  bottom: -20px;
   left: -18px;
   background: var(--gold);
   color: var(--navy-dark);
@@ -2131,17 +2129,16 @@ ul { list-style: none; }
 @media (max-width: 1024px) {
   .edu-sponsor-grid { grid-template-columns: 1fr; gap: 52px; }
   .edu-photo-wrap { order: -1; }
-  .edu-photo-badge { bottom: 186px; }
 }
 
 @media (max-width: 768px) {
   .edu-sponsor-grid { gap: 40px; }
-  .edu-photo-grid { grid-template-rows: 180px 180px; gap: 10px; }
-  .edu-photo-badge { left: -10px; bottom: 164px; }
+  .edu-photo-grid { grid-template-rows: 180px; gap: 10px; }
+  .edu-photo-badge { left: -10px; }
 }
 
 @media (max-width: 600px) {
   .edu-sponsor-supports { grid-template-columns: 1fr; }
-  .edu-photo-grid { grid-template-rows: 160px 160px; gap: 8px; }
+  .edu-photo-grid { grid-template-rows: 110px; gap: 8px; }
   .edu-photo-badge { display: none; }
 }
