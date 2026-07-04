@@ -48,7 +48,8 @@ export default function Hero({ settings }) {
                 border: '3px solid var(--gold)',
                 boxShadow: '0 0 60px rgba(201,168,76,0.25)',
                 flexShrink: 0,
-                objectFit: 'contain',
+                objectFit: 'cover',
+                padding: 0,
               }}
             />
           </div>
