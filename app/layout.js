@@ -19,7 +19,7 @@ const outfit = Outfit({
 export const metadata = {
   title: 'Brahams Foundation: Empowering Globally. Uniting. Changing Lives.',
   description:
-    'Brahams Foundation is a globally-focused NGO dedicated to sports, social economic empowerment, girl child empowerment, and education.',
+    'Brahams Foundation is a globally-focused NGO operating across 5 counties in Kenya, Siaya, Kakamega, Trans Nzoia, Nairobi, and Mombasa, dedicated to sports, social economic empowerment, girl child empowerment, and education.',
   keywords: [
     'NGO',
     'Kenya',
@@ -41,7 +41,7 @@ export const metadata = {
     siteName: 'Brahams Foundation',
     title: 'Brahams Foundation: Empowering Globally. Uniting. Changing Lives.',
     description:
-      'Brahams Foundation is a globally-focused NGO dedicated to sports, social economic empowerment, girl child empowerment, and education.',
+      'Brahams Foundation is a globally-focused NGO operating across 5 counties in Kenya, Siaya, Kakamega, Trans Nzoia, Nairobi, and Mombasa, dedicated to sports, social economic empowerment, girl child empowerment, and education.',
     images: [
       {
         url: 'https://i.ibb.co/yFSqjQqZ/logo.jpg',
@@ -55,7 +55,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Brahams Foundation: Empowering Globally. Uniting. Changing Lives.',
     description:
-      'Brahams Foundation is a globally-focused NGO dedicated to sports, social economic empowerment, girl child empowerment, and education.',
+      'Brahams Foundation is a globally-focused NGO operating across 5 counties in Kenya, Siaya, Kakamega, Trans Nzoia, Nairobi, and Mombasa, dedicated to sports, social economic empowerment, girl child empowerment, and education.',
     images: [
       'https://i.ibb.co/yFSqjQqZ/logo.jpg',
     ],

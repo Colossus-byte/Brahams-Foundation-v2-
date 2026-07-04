@@ -52,6 +52,9 @@ export default function Mission({ settings }) {
                   We believe every child, especially girls, deserves access to quality education, safe spaces,
                   and mentorship. Our disability inclusion programmes ensure no one is left behind, while our
                   economic initiatives unlock sustainable livelihoods across the region and beyond.
+                  <br /><br />
+                  Today, our work spans five counties, Siaya, Kakamega, Trans Nzoia, Nairobi, and Mombasa,
+                  bringing our programmes to communities across Kenya.
                 </>
               )}
             </p>

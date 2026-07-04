@@ -94,7 +94,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p className="footer-copyright">
-            © {year} Brahams Foundation. All rights reserved. · Nyasrek Mall, Ukwala, Ugenya, Kenya
+            © {year} Brahams Foundation. All rights reserved. · Headquartered in Ugenya, Siaya County · Operating across 5 counties in Kenya
           </p>
         </div>
       </div>

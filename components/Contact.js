@@ -56,6 +56,9 @@ export default function Contact({ settings }) {
                   <div className="contact-info-value">
                     {settings?.address || 'Nyasrek Mall, Ukwala, Ugenya, Siaya County, Kenya'}
                   </div>
+                  <div className="contact-info-value" style={{ fontSize: '13px', opacity: 0.7, fontWeight: 400, marginTop: '4px' }}>
+                    Operating across Siaya, Kakamega, Trans Nzoia, Nairobi and Mombasa
+                  </div>
                 </div>
               </div>
               <div className="contact-info-card">

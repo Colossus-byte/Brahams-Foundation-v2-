@@ -11,7 +11,7 @@ export default function Hero({ settings }) {
         <div className="hero-content">
           <div className="hero-pill">
             <span className="hero-pill-dot" />
-            Kenyan NGO · Est. Ugenya, Siaya
+            Kenyan NGO · Siaya · Kakamega · Trans Nzoia · Nairobi · Mombasa
           </div>
 
           <h1 className="hero-headline">
@@ -61,8 +61,8 @@ export default function Hero({ settings }) {
           {[
             { num: '3', label: 'Core Dockets' },
             { num: '5', label: 'Focus Areas' },
-            { num: '∞', label: 'Lives to Change' },
-            { num: '1', label: 'Global Vision' },
+            { num: '500+', label: 'Lives Impacted' },
+            { num: '5', label: 'Counties Active' },
           ].map((s) => (
             <div key={s.label} className="hero-stat">
               <div className="hero-stat-num">{s.num}</div>
