@@ -35,9 +35,6 @@ const STATIC_IMAGES = [
   // Community
   { src: 'https://i.ibb.co/k2KKQJHh/community-1.jpg', filename: 'community-1.jpg', alt: 'Community Outreach', category: 'community' },
   { src: 'https://i.ibb.co/vvTz2FLH/community-team.jpg', filename: 'community-2.jpg', alt: 'Community Outreach', category: 'community' },
-  { src: null, filename: 'community-3.jpg', alt: 'Community Outreach', category: 'community' },
-  { src: null, filename: 'community-4.jpg', alt: 'Community Outreach', category: 'community' },
-  { src: null, filename: 'community-5.jpg', alt: 'Community Outreach', category: 'community' },
 ];
 
 const FILTER_CATS = [
