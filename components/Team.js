@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import ImagePlaceholder from './ImagePlaceholder';
 
 export default function Team({ team = [] }) {
   const ref = useRef(null);
@@ -24,10 +23,10 @@ export default function Team({ team = [] }) {
         <div className="team-grid">
           <div className="team-photos fade-up">
             <div className="team-photo-wrap">
-              {/* Placeholder — replace with <img src="team-leadership.jpg"> once uploaded */}
-              <ImagePlaceholder
-                label="team-leadership.jpg"
-                style={{ width: '100%', height: '360px' }}
+              <img
+                src="https://i.ibb.co/SwrkcGsq/team-leadership.jpg"
+                alt="Foundation leadership"
+                className="team-photo-main"
               />
               <div className="team-photo-caption">Foundation Leadership</div>
             </div>

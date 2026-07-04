@@ -16,7 +16,7 @@ const STATIC_IMAGES = [
   { url: 'https://i.ibb.co/YJfjSss/tree-planting.jpg', filename: 'tree-planting.jpg', cat: 'Environmental', caption: 'Tree Planting Drive' },
   { url: null, filename: 'education-primary.jpg', cat: 'Education', caption: 'Primary Education' },
   { url: null, filename: 'sports-team-1.jpg', cat: 'Sports', caption: 'Sports Team 1' },
-  { url: null, filename: 'team-leadership.jpg', cat: 'Community', caption: 'Leadership Team' },
+  { url: 'https://i.ibb.co/SwrkcGsq/team-leadership.jpg', filename: 'team-leadership.jpg', cat: 'Community', caption: 'Leadership Team' },
   { url: null, filename: 'education-secondary.jpg', cat: 'Education', caption: 'Secondary Education' },
   { url: null, filename: 'sports-team-2.jpg', cat: 'Sports', caption: 'Sports Team 2' },
   { url: 'https://i.ibb.co/vvTz2FLH/community-team.jpg', filename: 'community-team.jpg', cat: 'Community', caption: 'Community Team' },
