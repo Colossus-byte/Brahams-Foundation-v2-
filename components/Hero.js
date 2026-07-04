@@ -42,13 +42,13 @@ export default function Hero({ settings }) {
               src="https://i.ibb.co/Qv2gQD4r/logo.jpg"
               alt="Brahams Foundation"
               style={{
-                width: '200px',
-                height: '200px',
+                width: '100%',
+                height: '100%',
                 borderRadius: '50%',
                 border: '3px solid var(--gold)',
                 boxShadow: '0 0 60px rgba(201,168,76,0.25)',
                 flexShrink: 0,
-                objectFit: 'cover',
+                objectFit: 'contain',
               }}
             />
           </div>
