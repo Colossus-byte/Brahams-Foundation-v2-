@@ -44,7 +44,7 @@ export const metadata = {
       'Brahams Foundation is a globally-focused NGO dedicated to sports, social economic empowerment, girl child empowerment, and education.',
     images: [
       {
-        url: 'https://i.ibb.co/Qv2gQD4r/logo.jpg',
+        url: 'https://i.ibb.co/yFSqjQqZ/logo.jpg',
         width: 1200,
         height: 630,
         alt: 'Brahams Foundation',
@@ -57,16 +57,16 @@ export const metadata = {
     description:
       'Brahams Foundation is a globally-focused NGO dedicated to sports, social economic empowerment, girl child empowerment, and education.',
     images: [
-      'https://i.ibb.co/Qv2gQD4r/logo.jpg',
+      'https://i.ibb.co/yFSqjQqZ/logo.jpg',
     ],
     creator: '@BrahamsFoundtn',
   },
   icons: {
-    icon: 'https://i.ibb.co/Qv2gQD4r/logo.jpg',
+    icon: 'https://i.ibb.co/yFSqjQqZ/logo.jpg',
     shortcut:
-      'https://i.ibb.co/Qv2gQD4r/logo.jpg',
+      'https://i.ibb.co/yFSqjQqZ/logo.jpg',
     apple:
-      'https://i.ibb.co/Qv2gQD4r/logo.jpg',
+      'https://i.ibb.co/yFSqjQqZ/logo.jpg',
   },
 };
 

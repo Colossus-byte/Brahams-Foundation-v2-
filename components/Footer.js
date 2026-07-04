@@ -19,7 +19,7 @@ export default function Footer() {
           <div className="footer-brand">
             <a href="#" className="footer-logo">
               <img
-                src="https://i.ibb.co/Qv2gQD4r/logo.jpg"
+                src="https://i.ibb.co/yFSqjQqZ/logo.jpg"
                 alt="Brahams Foundation"
                 className="footer-logo-img"
               />
