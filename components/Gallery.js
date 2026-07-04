@@ -27,6 +27,8 @@ const STATIC_IMAGES = [
   { src: null, filename: 'environmental-5.jpg', alt: 'Environmental Activity', category: 'environmental' },
   // Disability
   { src: 'https://i.ibb.co/d0MsbSrD/team-disability-outreach.jpg', alt: 'Disability Outreach', category: 'disability' },
+  { src: null, filename: 'disability-2.jpg', alt: 'Disability Inclusion', category: 'disability' },
+  { src: null, filename: 'disability-3.jpg', alt: 'Disability Inclusion', category: 'disability' },
   // Girl Child
   { src: 'https://i.ibb.co/gLrhH3KD/edu-2.jpg', alt: 'Girl Child Education', category: 'girlchild' },
   { src: 'https://i.ibb.co/xtChcSqX/edu-3.jpg', alt: 'Girl Child Empowerment', category: 'girlchild' },
