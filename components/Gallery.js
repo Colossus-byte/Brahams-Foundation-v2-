@@ -20,10 +20,10 @@ const STATIC_IMAGES = [
   { src: 'https://i.ibb.co/FkM59sj2/edu-4.jpg', alt: 'Girl Child Education', category: 'education' },
   { src: 'https://i.ibb.co/tMSCgBfL/education-community.jpg', alt: 'Community Education', category: 'education' },
   // Environmental
-  { src: 'https://i.ibb.co/jPGs0JCM/environmental-1.jpg', filename: 'environmental-1.jpg', alt: 'Environmental Activity', category: 'environmental' },
+  { src: 'https://i.ibb.co/23jcBJDr/environmental-1.jpg', filename: 'environmental-1.jpg', alt: 'Environmental Activity', category: 'environmental' },
   { src: 'https://i.ibb.co/4nV4sWFy/environmental-2.jpg', filename: 'environmental-2.jpg', alt: 'Environmental Activity', category: 'environmental' },
-  { src: null, filename: 'environmental-3.jpg', alt: 'Environmental Activity', category: 'environmental' },
-  { src: null, filename: 'environmental-4.jpg', alt: 'Environmental Activity', category: 'environmental' },
+  { src: 'https://i.ibb.co/7NYsXCcn/environmental-3.jpg', filename: 'environmental-3.jpg', alt: 'Environmental Activity', category: 'environmental' },
+  { src: 'https://i.ibb.co/YJfjSss/tree-planting.jpg', filename: 'environmental-4.jpg', alt: 'Environmental Activity', category: 'environmental' },
   { src: 'https://i.ibb.co/qYxTCn1x/environmental-5.jpg', filename: 'environmental-5.jpg', alt: 'Environmental Activity', category: 'environmental' },
   // Disability
   { src: 'https://i.ibb.co/d0MsbSrD/team-disability-outreach.jpg', alt: 'Disability Outreach', category: 'disability' },
