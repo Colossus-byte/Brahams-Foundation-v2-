@@ -100,7 +100,7 @@ export default function Donate() {
   const pulseTimer = useRef(null);
 
   useEffect(() => {
-    const addr = 'brahamsfoundation2' + '@' + 'gmail' + '.com';
+    const addr = 'info' + '@' + 'brahamsfoundation' + '.org';
     setDonateHref('mailto:' + addr + '?subject=Donation%20Enquiry');
     return () => clearTimeout(pulseTimer.current);
   }, []);

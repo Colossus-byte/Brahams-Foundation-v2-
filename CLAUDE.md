@@ -240,7 +240,7 @@ Six placeholder sponsor slots in an auto-scrolling marquee. No Sanity schema. To
 - **KCB International Wire:** Account 1346992304, SWIFT KCBLKENX, KCB Bank Kenya Ltd, Ugenya branch
 - **Crypto USDT TRC20:** Wallet `TYjtZvpLhAttttQG6opzk8Ye8mjsBFdmec`
 
-Donation enquiry email obfuscated via `useEffect` → `brahamsfoundation2@gmail.com`.
+Donation enquiry email obfuscated via `useEffect` → `info@brahamsfoundation.org`.
 
 ---
 
@@ -269,7 +269,7 @@ Year is dynamic. Email via `<ObfuscatedEmail />`.
 ### `ObfuscatedEmail` — 🔒 Hardcoded
 `components/ObfuscatedEmail.js` · `'use client'`
 
-Assembles `brahamsfoundation2@gmail.com` in a `useEffect` to avoid the address appearing as a literal string in static HTML.
+Assembles `info@brahamsfoundation.org` in a `useEffect` to avoid the address appearing as a literal string in static HTML.
 
 ---
 
@@ -357,7 +357,7 @@ Single flat stylesheet. Sections in order:
 
 | Channel | Handle / Link |
 |---------|--------------|
-| Email | brahamsfoundation2@gmail.com |
+| Email | info@brahamsfoundation.org |
 | Phone | +254 794 432 183 |
 | Twitter / X | @BrahamsFoundtn |
 | Instagram | @brahamsfoundationke |
