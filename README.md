@@ -70,6 +70,6 @@ Add these environment variables in Vercel dashboard:
 
 ## Contact
 
-- **Email:** brahamsfoundation2@gmail.com
+- **Email:** info@brahamsfoundation.org
 - **Phone:** +254 794 432 183
 - **Location:** Nyasrek Mall, Ukwala, Ugenya, Siaya County, Kenya
