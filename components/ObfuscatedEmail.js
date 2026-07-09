@@ -7,7 +7,7 @@ export default function ObfuscatedEmail({ className, style, linkStyle }) {
 
   useEffect(() => {
     // Split so the address never appears as a literal string in static HTML
-    setEmail('brahamsfoundation2' + '@' + 'gmail' + '.com');
+    setEmail('info' + '@' + 'brahamsfoundation' + '.org');
   }, []);
 
   return (
