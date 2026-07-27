@@ -32,7 +32,7 @@ export default function News({ news = [] }) {
                       style={{ objectFit: 'cover', width: '100%', height: '220px' }}
                     />
                   ) : (
-                    <div style={{ width: '100%', height: '220px', background: 'var(--navy-mid)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '40px' }}>
+                    <div style={{ width: '100%', height: '220px', background: 'var(--brahams-off-white)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '40px' }}>
                       📰
                     </div>
                   )}

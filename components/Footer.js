@@ -31,13 +31,11 @@ export default function Footer() {
               Rooted in Ugenya, reaching the world.
             </p>
             <ObfuscatedEmail
+              className="footer-email-link"
               linkStyle={{
                 display: 'inline-block',
                 fontSize: '13px',
-                color: 'var(--gold)',
                 marginBottom: '20px',
-                opacity: 0.85,
-                transition: 'opacity 0.2s',
               }}
             />
             <div className="footer-socials">
