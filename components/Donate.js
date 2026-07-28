@@ -249,16 +249,12 @@ export default function Donate() {
             <span className="donate-card-badge">International · Bank Wire</span>
             <h3 className="donate-card-title">KCB International Transfer</h3>
             <div className="donate-card-row">
-              <span className="donate-card-key">Paybill</span>
-              <span className="donate-card-val">522522</span>
+              <span className="donate-card-key">Account Name</span>
+              <span className="donate-card-val">Brahams Foundation</span>
             </div>
             <div className="donate-card-row">
               <span className="donate-card-key">Account No.</span>
               <span className="donate-card-val">1346992304</span>
-            </div>
-            <div className="donate-card-row">
-              <span className="donate-card-key">Account Name</span>
-              <span className="donate-card-val">Brahams Foundation</span>
             </div>
             <div className="donate-card-row">
               <span className="donate-card-key">SWIFT / BIC</span>
