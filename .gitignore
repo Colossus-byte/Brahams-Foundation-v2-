@@ -13,6 +13,10 @@
 # Production
 /build
 
+# Sanity Studio deploy artifacts
+/dist
+.sanity
+
 # Env files
 .env
 .env.local
