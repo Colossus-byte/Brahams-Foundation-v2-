@@ -17,7 +17,7 @@ export default function Footer() {
         <div className="footer-grid">
           {/* Brand column */}
           <div className="footer-brand">
-            <a href="#" className="footer-logo">
+            <a href="/" className="footer-logo">
               <img
                 src="https://i.ibb.co/yFSqjQqZ/logo.jpg"
                 alt="Brahams Foundation"
@@ -52,7 +52,7 @@ export default function Footer() {
             <h4 className="footer-col-title">Our Work</h4>
             <ul className="footer-links">
               {['Sports', 'Social Economic Empowerment', 'Environmental Stewardship'].map((l) => (
-                <li key={l}><a href="#dockets" className="footer-link">{l}</a></li>
+                <li key={l}><a href="/#dockets" className="footer-link">{l}</a></li>
               ))}
             </ul>
           </div>
@@ -62,11 +62,11 @@ export default function Footer() {
             <h4 className="footer-col-title">Get Involved</h4>
             <ul className="footer-links">
               {[
-                { label: 'Donate', href: '#donate' },
-                { label: 'Become a Sponsor', href: '#contact' },
-                { label: 'Partner With Us', href: '#contact' },
-                { label: 'Volunteer', href: '#contact' },
-                { label: 'Media & Press', href: '#contact' },
+                { label: 'Donate', href: '/#donate' },
+                { label: 'Become a Sponsor', href: '/#contact' },
+                { label: 'Partner With Us', href: '/#contact' },
+                { label: 'Volunteer', href: '/#contact' },
+                { label: 'Media & Press', href: '/#contact' },
               ].map((l) => (
                 <li key={l.label}><a href={l.href} className="footer-link">{l.label}</a></li>
               ))}
@@ -78,11 +78,11 @@ export default function Footer() {
             <h4 className="footer-col-title">Organisation</h4>
             <ul className="footer-links">
               {[
-                { label: 'About Us', href: '#mission' },
-                { label: 'Our Team', href: '#team' },
-                { label: 'Our Impact', href: '#impact' },
-                { label: 'Events', href: '#events' },
-                { label: 'Gallery', href: '#gallery' },
+                { label: 'About Us', href: '/#mission' },
+                { label: 'Our Team', href: '/#team' },
+                { label: 'Our Impact', href: '/#impact' },
+                { label: 'Events', href: '/#events' },
+                { label: 'Gallery', href: '/#gallery' },
               ].map((l) => (
                 <li key={l.label}><a href={l.href} className="footer-link">{l.label}</a></li>
               ))}

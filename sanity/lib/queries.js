@@ -52,6 +52,25 @@ export const newsPostsQuery = `*[_type == "newsPost"] | order(publishedAt desc) 
   excerpt
 }`;
 
+export const newsPostBySlugQuery = `*[_type == "newsPost" && slug.current == $slug][0] {
+  _id,
+  title,
+  slug,
+  publishedAt,
+  coverImage {
+    asset->{url},
+    hotspot
+  },
+  excerpt,
+  body[]{
+    ...,
+    _type == "image" => {
+      ...,
+      "asset": asset->
+    }
+  }
+}`;
+
 export const teamMembersQuery = `*[_type == "teamMember"] | order(order asc) {
   _id,
   name,

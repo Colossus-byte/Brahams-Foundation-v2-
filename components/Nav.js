@@ -1,11 +1,12 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 
 const WORK_ITEMS = [
-  { label: 'Sports', href: '#dockets', flagship: true },
-  { label: 'Social Economic Empowerment', href: '#dockets' },
-  { label: 'Environmental Stewardship', href: '#dockets' },
+  { label: 'Sports', href: '/#dockets', flagship: true },
+  { label: 'Social Economic Empowerment', href: '/#dockets' },
+  { label: 'Environmental Stewardship', href: '/#dockets' },
 ];
 
 export default function Nav() {
@@ -27,13 +28,19 @@ export default function Nav() {
   // Mobile links must close the overlay (and release the body scroll lock)
   // before the jump happens, otherwise `overflow: hidden` on body silently
   // swallows the scroll-to-anchor while the menu is still fading out.
+  // Off the homepage (e.g. /news), there's no matching element to scroll to,
+  // so let the browser navigate to "/#anchor" normally instead of intercepting.
   const navigateTo = (e, href) => {
-    e.preventDefault();
     setMenuOpen(false);
     setWorkOpen(false);
     document.body.style.overflow = '';
+
+    if (window.location.pathname !== '/') return;
+
+    e.preventDefault();
+    const hash = href.replace(/^\//, '');
     requestAnimationFrame(() => {
-      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   };
 
@@ -41,7 +48,7 @@ export default function Nav() {
     <>
       <nav className={`nav${(scrolled || menuOpen) ? ' scrolled' : ''}`}>
         <div className="nav-inner">
-          <a href="#" className="nav-logo">
+          <a href="/" className="nav-logo">
             <img
               src="https://i.ibb.co/yFSqjQqZ/logo.jpg"
               alt="Brahams Foundation"
@@ -54,7 +61,7 @@ export default function Nav() {
           </a>
 
           <div className="nav-links">
-            <a href="#mission" className="nav-link">Mission</a>
+            <a href="/#mission" className="nav-link">Mission</a>
 
             {/* Our Work dropdown */}
             <div
@@ -87,12 +94,13 @@ export default function Nav() {
               </div>
             </div>
 
-            <a href="#education" className="nav-link">Education</a>
-            <a href="#events" className="nav-link">Events</a>
-            <a href="#impact" className="nav-link">Impact</a>
-            <a href="#gallery" className="nav-link">Gallery</a>
-            <a href="#contact" className="nav-link">Contact</a>
-            <a href="#donate" className="nav-link nav-donate">Donate Now</a>
+            <a href="/#education" className="nav-link">Education</a>
+            <a href="/#events" className="nav-link">Events</a>
+            <a href="/#impact" className="nav-link">Impact</a>
+            <Link href="/news" className="nav-link">News</Link>
+            <a href="/#gallery" className="nav-link">Gallery</a>
+            <a href="/#contact" className="nav-link">Contact</a>
+            <a href="/#donate" className="nav-link nav-donate">Donate Now</a>
           </div>
 
           <button
@@ -108,7 +116,7 @@ export default function Nav() {
       </nav>
 
       <div className={`nav-mobile-overlay${menuOpen ? ' open' : ''}`}>
-        <a href="#mission" className="nav-mobile-link" onClick={(e) => navigateTo(e, '#mission')}>Mission</a>
+        <a href="/#mission" className="nav-mobile-link" onClick={(e) => navigateTo(e, '/#mission')}>Mission</a>
 
         {/* Our Work group */}
         <div className="nav-mobile-group">
@@ -126,12 +134,13 @@ export default function Nav() {
           ))}
         </div>
 
-        <a href="#education" className="nav-mobile-link" onClick={(e) => navigateTo(e, '#education')}>Education</a>
-        <a href="#events" className="nav-mobile-link" onClick={(e) => navigateTo(e, '#events')}>Events</a>
-        <a href="#impact" className="nav-mobile-link" onClick={(e) => navigateTo(e, '#impact')}>Impact</a>
-        <a href="#gallery" className="nav-mobile-link" onClick={(e) => navigateTo(e, '#gallery')}>Gallery</a>
-        <a href="#contact" className="nav-mobile-link" onClick={(e) => navigateTo(e, '#contact')}>Contact</a>
-        <a href="#donate" className="nav-mobile-donate" onClick={(e) => navigateTo(e, '#donate')}>Donate Now</a>
+        <a href="/#education" className="nav-mobile-link" onClick={(e) => navigateTo(e, '/#education')}>Education</a>
+        <a href="/#events" className="nav-mobile-link" onClick={(e) => navigateTo(e, '/#events')}>Events</a>
+        <a href="/#impact" className="nav-mobile-link" onClick={(e) => navigateTo(e, '/#impact')}>Impact</a>
+        <Link href="/news" className="nav-mobile-link" onClick={() => { setMenuOpen(false); setWorkOpen(false); document.body.style.overflow = ''; }}>News</Link>
+        <a href="/#gallery" className="nav-mobile-link" onClick={(e) => navigateTo(e, '/#gallery')}>Gallery</a>
+        <a href="/#contact" className="nav-mobile-link" onClick={(e) => navigateTo(e, '/#contact')}>Contact</a>
+        <a href="/#donate" className="nav-mobile-donate" onClick={(e) => navigateTo(e, '/#donate')}>Donate Now</a>
       </div>
     </>
   );

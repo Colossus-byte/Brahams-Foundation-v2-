@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 function formatDate(dateStr) {
   if (!dateStr) return '';
@@ -41,7 +42,7 @@ export default function News({ news = [] }) {
                   <div className="news-card-date">{formatDate(post.publishedAt)}</div>
                   <h3 className="news-card-title">{post.title}</h3>
                   {post.excerpt && <p className="news-card-excerpt">{post.excerpt}</p>}
-                  <span className="news-read-more">Read More →</span>
+                  <Link href={`/news/${post.slug.current}`} className="news-read-more">Read More →</Link>
                 </div>
               </article>
             );
