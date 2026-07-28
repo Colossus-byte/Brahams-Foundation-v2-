@@ -2,8 +2,14 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import EventDetailModal from './EventDetailModal';
 
-const STATUS_TABS = ['All', 'Upcoming', 'Past'];
+const STATUS_TABS = [
+  { value: 'All', label: 'All' },
+  { value: 'Upcoming', label: 'Upcoming' },
+  { value: 'Fundraising Now', label: 'Fundraising' },
+  { value: 'Past', label: 'Past' },
+];
 const CATEGORIES = ['All', 'Sports', 'Education', 'Community', 'Environmental', 'Health', 'Women', 'Disability'];
 
 function formatDate(dateStr) {
@@ -13,8 +19,13 @@ function formatDate(dateStr) {
   });
 }
 
+function eventCategories(event) {
+  return Array.isArray(event.category) ? event.category : event.category ? [event.category] : [];
+}
+
 function StatusBadge({ status }) {
   const cls = status === 'Upcoming' ? 'badge badge-upcoming'
+    : status === 'Fundraising Now' ? 'badge badge-fundraising'
     : status === 'Ongoing' ? 'badge badge-ongoing'
     : 'badge badge-past';
   return <span className={cls}>{status}</span>;
@@ -23,12 +34,13 @@ function StatusBadge({ status }) {
 export default function Events({ events = [] }) {
   const [activeStatus, setActiveStatus] = useState('All');
   const [activeCat, setActiveCat] = useState('All');
+  const [selectedEvent, setSelectedEvent] = useState(null);
 
   const upcoming = events.filter((e) => e.status === 'Upcoming');
 
   const filtered = events.filter((e) => {
     const matchStatus = activeStatus === 'All' || e.status === activeStatus;
-    const matchCat = activeCat === 'All' || e.category === activeCat;
+    const matchCat = activeCat === 'All' || eventCategories(e).includes(activeCat);
     return matchStatus && matchCat;
   });
 
@@ -58,11 +70,11 @@ export default function Events({ events = [] }) {
           <div className="events-status-tabs">
             {STATUS_TABS.map((tab) => (
               <button
-                key={tab}
-                className={`events-tab${activeStatus === tab ? ' active' : ''}`}
-                onClick={() => setActiveStatus(tab)}
+                key={tab.value}
+                className={`events-tab${activeStatus === tab.value ? ' active' : ''}`}
+                onClick={() => setActiveStatus(tab.value)}
               >
-                {tab}
+                {tab.label}
               </button>
             ))}
           </div>
@@ -94,17 +106,33 @@ export default function Events({ events = [] }) {
             </div>
           ) : (
             filtered.map((event, i) => (
-              <EventCard key={event._id} event={event} featured={event.featured && i === 0} />
+              <EventCard
+                key={event._id}
+                event={event}
+                featured={event.featured && i === 0}
+                onViewDetails={() => setSelectedEvent(event)}
+              />
             ))
           )}
         </div>
       </div>
+
+      {selectedEvent && (
+        <EventDetailModal event={selectedEvent} onClose={() => setSelectedEvent(null)} />
+      )}
     </section>
   );
 }
 
-function EventCard({ event, featured }) {
+function EventCard({ event, featured, onViewDetails }) {
   const imgUrl = event.coverPhoto?.asset?.url;
+  const categories = eventCategories(event);
+  const hasFundraising = event.status === 'Fundraising Now'
+    && typeof event.fundraisingTarget === 'number'
+    && event.fundraisingTarget > 0;
+  const pct = hasFundraising
+    ? Math.min(100, Math.round(((event.fundraisingRaised || 0) / event.fundraisingTarget) * 100))
+    : null;
 
   return (
     <div className={`event-card${featured ? ' featured' : ''}`}>
@@ -124,7 +152,9 @@ function EventCard({ event, featured }) {
         )}
         <div className="event-card-badges">
           <StatusBadge status={event.status} />
-          <span className="badge badge-cat">{event.category}</span>
+          {categories.map((cat) => (
+            <span key={cat} className="badge badge-cat">{cat}</span>
+          ))}
         </div>
       </div>
       <div className="event-card-body">
@@ -134,8 +164,20 @@ function EventCard({ event, featured }) {
           <span className="event-card-meta-item">📍 {event.location}</span>
         </div>
         <p className="event-card-desc">{event.shortDescription}</p>
+        {hasFundraising && (
+          <div className="event-card-progress">
+            <div className="event-card-progress-bar">
+              <div className="event-card-progress-fill" style={{ width: `${pct}%` }} />
+            </div>
+            <span className="event-card-progress-text">
+              KSh {(event.fundraisingRaised || 0).toLocaleString()} of KSh {event.fundraisingTarget.toLocaleString()} raised
+            </span>
+          </div>
+        )}
         <div className="event-card-actions">
-          <span className="event-btn event-btn-outline">View Details</span>
+          <button type="button" className="event-btn event-btn-outline" onClick={onViewDetails}>
+            View Details
+          </button>
           {event.registrationLink ? (
             <a href={event.registrationLink} target="_blank" rel="noopener noreferrer" className="event-btn event-btn-primary">
               Register

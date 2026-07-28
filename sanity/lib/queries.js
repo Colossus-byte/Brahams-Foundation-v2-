@@ -12,7 +12,14 @@ export const eventsQuery = `*[_type == "event"] | order(date desc) {
   },
   shortDescription,
   registrationLink,
-  featured
+  featured,
+  heroTagline,
+  heroSubhead,
+  fullDescription,
+  fundraisingTarget,
+  fundraisingRaised,
+  budgetItems,
+  whyThisSchool
 }`;
 
 export const galleryAlbumsQuery = `*[_type == "galleryAlbum"] | order(date desc) {

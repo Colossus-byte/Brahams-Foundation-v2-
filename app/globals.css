@@ -839,8 +839,10 @@ ul { list-style: none; }
 .event-card-badges {
   position: absolute;
   top: 14px; left: 14px;
+  right: 14px;
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
 }
 .badge {
   font-size: 10px;
@@ -853,6 +855,7 @@ ul { list-style: none; }
 }
 .badge-upcoming { color: #15803d; border: 1px solid rgba(21,128,61,0.3); }
 .badge-ongoing { color: #b45309; border: 1px solid rgba(180,83,9,0.3); }
+.badge-fundraising { color: var(--brahams-burgundy); border: 1px solid var(--brahams-burgundy); background: var(--brahams-white); }
 .badge-past { color: var(--brahams-ink-quiet); border: 1px solid var(--brahams-line); }
 .badge-cat { color: var(--brahams-burgundy); border: 1px solid var(--brahams-burgundy-border); }
 .event-card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
@@ -873,6 +876,17 @@ ul { list-style: none; }
   color: var(--brahams-ink-muted);
 }
 .event-card-desc { font-family: var(--font-serif); font-size: 14px; color: var(--brahams-ink-muted); line-height: 1.65; margin-bottom: 20px; flex: 1; }
+.event-card-progress { margin-bottom: 20px; }
+.event-card-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--brahams-line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.event-card-progress-fill { height: 100%; background: var(--brahams-burgundy); border-radius: var(--radius-sm); }
+.event-card-progress-text { font-size: 12px; color: var(--brahams-ink-quiet); }
 .event-card-actions { display: flex; gap: 10px; margin-top: auto; }
 .event-btn {
   flex: 1;
@@ -905,6 +919,125 @@ ul { list-style: none; }
   margin-bottom: 12px;
 }
 .events-empty-text { font-family: var(--font-serif); font-size: 15px; color: var(--brahams-ink-quiet); }
+
+/* ================================================================
+   EVENT DETAIL MODAL
+================================================================ */
+.event-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(13,27,62,0.7);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 24px;
+  overflow-y: auto;
+}
+.event-modal-card {
+  background: var(--brahams-white);
+  border-radius: var(--radius);
+  max-width: 720px;
+  width: 100%;
+  position: relative;
+  box-shadow: var(--shadow-card);
+}
+.event-modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid var(--brahams-line);
+  color: var(--brahams-ink);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: var(--transition);
+  z-index: 1;
+}
+.event-modal-close:hover { border-color: var(--brahams-burgundy); color: var(--brahams-burgundy); }
+.event-modal-cover-wrap { width: 100%; height: 280px; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; }
+.event-modal-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+.event-modal-body { padding: 40px; }
+.event-modal-hero {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 400;
+  color: var(--brahams-ink);
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+.event-modal-subhead {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--brahams-ink-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.event-modal-meta { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+.event-modal-meta-item { font-size: 13px; color: var(--brahams-ink-quiet); }
+.event-modal-progress-wrap { margin-bottom: 32px; }
+.event-modal-progress-bar {
+  width: 100%;
+  height: 10px;
+  background: var(--brahams-line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.event-modal-progress-fill { height: 100%; background: var(--brahams-burgundy); border-radius: var(--radius-sm); }
+.event-modal-progress-stats { display: flex; justify-content: space-between; font-size: 13px; color: var(--brahams-ink-muted); }
+.event-modal-section { margin-bottom: 32px; }
+.event-modal-section:last-child { margin-bottom: 0; }
+.event-modal-section-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--brahams-burgundy);
+  margin-bottom: 14px;
+}
+.event-modal-story { font-family: var(--font-serif); font-size: 15px; color: var(--brahams-ink-muted); line-height: 1.7; }
+.event-modal-story p { margin-bottom: 14px; }
+.event-modal-story p:last-child { margin-bottom: 0; }
+.event-modal-budget-list { display: flex; flex-direction: column; gap: 10px; padding-left: 18px; }
+.event-modal-budget-item { font-size: 14px; color: var(--brahams-ink-muted); line-height: 1.6; }
+.event-modal-budget-item strong { color: var(--brahams-ink); }
+.event-modal-give {
+  background: var(--brahams-off-white);
+  border: 1px solid var(--brahams-line);
+  border-radius: var(--radius);
+  padding: 8px 20px;
+  margin-bottom: 16px;
+}
+.event-modal-give-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--brahams-line);
+  font-size: 14px;
+}
+.event-modal-give-row:last-child { border-bottom: none; }
+.event-modal-give-key { color: var(--brahams-ink-quiet); }
+.event-modal-give-val { color: var(--brahams-ink); font-weight: 700; font-family: 'SFMono-Regular', Consolas, var(--font-outfit); text-align: right; }
+.event-modal-give-cta { width: 100%; justify-content: center; }
+.event-modal-why { font-family: var(--font-serif); font-size: 15px; color: var(--brahams-ink-muted); line-height: 1.7; }
+
+@media (max-width: 600px) {
+  .event-modal { padding: 0; }
+  .event-modal-card { max-width: 100%; min-height: 100vh; border-radius: 0; }
+  .event-modal-cover-wrap { border-radius: 0; height: 200px; }
+  .event-modal-body { padding: 28px 20px; }
+  .event-modal-give-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .event-modal-give-val { text-align: left; }
+}
 
 /* ================================================================
    IMPACT

@@ -17,6 +17,7 @@ export default {
         list: [
           { title: 'Upcoming', value: 'Upcoming' },
           { title: 'Ongoing', value: 'Ongoing' },
+          { title: 'Fundraising Now', value: 'Fundraising Now' },
           { title: 'Past', value: 'Past' },
         ],
         layout: 'radio',
@@ -25,8 +26,9 @@ export default {
     },
     {
       name: 'category',
-      title: 'Category',
-      type: 'string',
+      title: 'Categories',
+      type: 'array',
+      of: [{ type: 'string' }],
       options: {
         list: [
           { title: 'Sports', value: 'Sports' },
@@ -38,7 +40,7 @@ export default {
           { title: 'Disability', value: 'Disability' },
         ],
       },
-      validation: (Rule) => Rule.required(),
+      validation: (Rule) => Rule.required().min(1),
     },
     {
       name: 'date',
@@ -69,14 +71,63 @@ export default {
     {
       name: 'shortDescription',
       title: 'Short Description (max 200 characters)',
+      description: 'Card teaser shown in the events grid.',
       type: 'string',
       validation: (Rule) => Rule.required().max(200),
     },
     {
+      name: 'heroTagline',
+      title: 'Detail View: Hero Tagline',
+      description: 'Short punchy line shown at the top of the expanded event view, e.g. "Every child deserves to play." Falls back to the event title if left empty.',
+      type: 'string',
+    },
+    {
+      name: 'heroSubhead',
+      title: 'Detail View: Subhead',
+      description: 'One-sentence expansion under the hero tagline. Falls back to the short description if left empty.',
+      type: 'text',
+      rows: 2,
+    },
+    {
       name: 'fullDescription',
-      title: 'Full Description',
+      title: 'Detail View: Story',
+      description: 'The main narrative body of the expanded event view.',
       type: 'array',
       of: [{ type: 'block' }],
+    },
+    {
+      name: 'fundraisingTarget',
+      title: 'Fundraising Target (KSh)',
+      type: 'number',
+    },
+    {
+      name: 'fundraisingRaised',
+      title: 'Amount Raised So Far (KSh)',
+      type: 'number',
+      initialValue: 0,
+    },
+    {
+      name: 'budgetItems',
+      title: 'Detail View: What The Budget Covers',
+      type: 'array',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            { name: 'label', title: 'Label', type: 'string', validation: (Rule) => Rule.required() },
+            { name: 'detail', title: 'Detail', type: 'text', rows: 2, validation: (Rule) => Rule.required() },
+          ],
+          preview: {
+            select: { title: 'label', subtitle: 'detail' },
+          },
+        },
+      ],
+    },
+    {
+      name: 'whyThisSchool',
+      title: 'Detail View: Why This School / Community',
+      type: 'text',
+      rows: 4,
     },
     {
       name: 'gallery',
