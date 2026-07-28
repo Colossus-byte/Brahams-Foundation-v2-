@@ -20,7 +20,7 @@ function formatDate(dateStr) {
 export default async function NewsIndexPage() {
   let news = [];
   try {
-    news = await client.fetch(newsPostsQuery);
+    news = await client.fetch(newsPostsQuery, {}, { cache: 'no-store' });
   } catch {
     // Gracefully degrade — show empty state when Sanity isn't configured yet
   }

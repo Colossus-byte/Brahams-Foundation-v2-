@@ -15,7 +15,7 @@ function formatDate(dateStr) {
 
 async function getPost(slug) {
   try {
-    return await client.fetch(newsPostBySlugQuery, { slug });
+    return await client.fetch(newsPostBySlugQuery, { slug }, { cache: 'no-store' });
   } catch {
     return null;
   }

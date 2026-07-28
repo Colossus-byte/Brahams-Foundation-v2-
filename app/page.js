@@ -33,11 +33,11 @@ export default async function Home() {
 
   try {
     [events, albums, news, team, settings] = await Promise.all([
-      client.fetch(eventsQuery),
-      client.fetch(galleryAlbumsQuery),
-      client.fetch(newsPostsQuery),
-      client.fetch(teamMembersQuery),
-      client.fetch(siteSettingsQuery),
+      client.fetch(eventsQuery, {}, { cache: 'no-store' }),
+      client.fetch(galleryAlbumsQuery, {}, { cache: 'no-store' }),
+      client.fetch(newsPostsQuery, {}, { cache: 'no-store' }),
+      client.fetch(teamMembersQuery, {}, { cache: 'no-store' }),
+      client.fetch(siteSettingsQuery, {}, { cache: 'no-store' }),
     ]);
   } catch {
     // Gracefully degrade — show static/empty state when Sanity isn't configured yet
