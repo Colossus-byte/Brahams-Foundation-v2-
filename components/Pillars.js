@@ -118,10 +118,7 @@ export default function Pillars() {
                   <p className="pillar-detail-text">{p.desc}</p>
 
                   <div className="pillar-programme">
-                    <div className="pillar-programme-header">
-                      <h5 className="pillar-programme-name">{p.programme.name}</h5>
-                      <span className="pillar-programme-badge">Active</span>
-                    </div>
+                    <h5 className="pillar-programme-name">{p.programme.name}</h5>
                     <p className="pillar-programme-desc">{p.programme.desc}</p>
                   </div>
 

@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import CountUp from './CountUp';
 
 const stats = [
-  { num: '500+', label: 'Lives Impacted' },
-  { num: '5', label: 'Active Programs' },
-  { num: '4+', label: 'Partnerships' },
-  { num: '100%', label: 'Community' },
+  { num: '500+', label: 'Lives Impacted', href: '#gallery' },
+  { num: '5', label: 'Active Programs', href: '#pillars' },
+  { num: '4+', label: 'Partnerships', href: '#sponsors' },
+  { num: '100%', label: 'Community', href: '#mission' },
 ];
 
 export default function Impact() {
@@ -40,10 +41,10 @@ export default function Impact() {
           <div className="fade-up" style={{ transitionDelay: '0.2s' }}>
             <div className="impact-stats-grid">
               {stats.map((s) => (
-                <div key={s.label} className="impact-stat-card">
-                  <div className="impact-stat-num">{s.num}</div>
+                <a key={s.label} href={s.href} className="impact-stat-card">
+                  <div className="impact-stat-num"><CountUp value={s.num} /></div>
                   <div className="impact-stat-label">{s.label}</div>
-                </div>
+                </a>
               ))}
             </div>
           </div>

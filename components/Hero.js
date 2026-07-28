@@ -1,3 +1,5 @@
+import CountUp from './CountUp';
+
 export default function Hero({ settings }) {
   const subtext = settings?.heroSubtext ||
     'Brahams Foundation unites communities through sports, education, environmental stewardship, and economic empowerment, building a future where every life matters.';
@@ -58,15 +60,15 @@ export default function Hero({ settings }) {
       <div className="hero-stats">
         <div className="hero-stats-inner">
           {[
-            { num: '3', label: 'Core Dockets' },
-            { num: '5', label: 'Focus Areas' },
-            { num: '500+', label: 'Lives Impacted' },
-            { num: '5', label: 'Counties Active' },
+            { num: '3', label: 'Core Dockets', href: '#dockets' },
+            { num: '5', label: 'Focus Areas', href: '#pillars' },
+            { num: '500+', label: 'Lives Impacted', href: '#gallery' },
+            { num: '5', label: 'Counties Active', href: '#mission' },
           ].map((s) => (
-            <div key={s.label} className="hero-stat">
-              <div className="hero-stat-num">{s.num}</div>
+            <a key={s.label} href={s.href} className="hero-stat">
+              <div className="hero-stat-num"><CountUp value={s.num} /></div>
               <div className="hero-stat-label">{s.label}</div>
-            </div>
+            </a>
           ))}
         </div>
       </div>
