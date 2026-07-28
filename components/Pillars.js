@@ -8,30 +8,50 @@ const pillars = [
     name: 'Talent & Education',
     status: 'ACTIVE',
     desc: 'We identify and nurture raw talent through sports, academic mentorship, and skills training. From grassroots football to classroom support, we give young people in Siaya County and beyond the tools to build extraordinary futures.',
+    programme: {
+      name: 'Exercise Book na Kalamu',
+      desc: 'A school supply initiative ensuring every vulnerable learner in public schools has access to an exercise book and pen. The programme is delivered by Sports teachers in public schools who also serve as Brahams Foundation members, supported by willing individuals and visitors who join them in the community schools. Exercise Book na Kalamu operates under a simple belief: no child should sit in a classroom without the basic tools to learn.',
+    },
   },
   {
     icon: '🏥',
     name: 'Better Health Care',
-    status: 'COMING SOON',
+    status: 'ACTIVE',
     desc: 'Access to quality healthcare is a right, not a privilege. Brahams Foundation is actively developing community health programmes to bring essential services closer to underserved families across our counties of operation.',
+    programme: {
+      name: 'Matibabu Mtaani',
+      desc: 'A mobile healthcare initiative that brings health services directly to the people. Matibabu Mtaani delivers care through mobile clinics, health camps, and community dispensaries, reaching communities that would otherwise have to travel long distances for basic medical attention. The programme also provides health services during Brahams Foundation sports events, ensuring participants and spectators alike have access to care when and where they need it.',
+    },
   },
   {
     icon: '♿',
     name: 'People With Disabilities',
     status: 'ACTIVE',
     desc: 'We champion inclusion and dignity for every person regardless of ability. Through outreach, awareness, and direct support, we work to ensure people with disabilities are seen, heard, and fully included in our community programmes.',
+    programme: {
+      name: 'Badilisha Maisha',
+      desc: 'A programme built around the belief that disability is not inability. Badilisha Maisha empowers persons with disabilities and the wider community by creating spaces where people share their life experiences, ambitions, and aspirations. The programme hosts community gatherings where persons with disabilities tell their stories, share the lessons they have learned, and inspire others. Badilisha Maisha exists to prove that a turnaround moment is possible for everyone.',
+    },
   },
   {
     icon: '👩‍💼',
     name: 'Women Empowerment',
     status: 'ACTIVE',
     desc: 'We believe in the power of women to transform communities. Through girl child education support, mentorship, and economic empowerment initiatives, we are building a generation of confident, capable women leaders.',
+    programme: {
+      name: 'Boresha Elimu',
+      desc: 'A gender empowerment initiative that supports the girl child through education and supports women through economic participation. Boresha Elimu provides school uniforms for vulnerable girls in public schools, sourced from women in the community who are skilled in tailoring. The programme serves two purposes at once: it gives girls the confidence, hygiene, and dignity that a proper uniform provides, while creating income and recognition for women artisans in the community. When a girl puts on her uniform, a woman earned from making it.',
+    },
   },
   {
     icon: '💼',
     name: 'Employment',
-    status: 'COMING SOON',
+    status: 'ACTIVE',
     desc: 'Dignified work transforms lives and builds resilient communities. We are developing skills training and micro-enterprise programmes to create sustainable employment pathways for youth and women across our regions.',
+    programme: {
+      name: 'Nyumba Tano Initiative',
+      desc: 'A youth empowerment and leadership development programme that creates economic opportunities through collective action. The Nyumba Tano Initiative groups five people who share similar ambitions, skills, or professional interests and supports them as a unit. The programme offers seed grants and mentorship to these groups, operating on a core belief: when an idea is supported and a team is formed around it, opportunities are not waited for but created. Nyumba Tano turns individual ambition into collective enterprise.',
+    },
   },
 ];
 
@@ -96,6 +116,15 @@ export default function Pillars() {
                     {p.status}
                   </span>
                   <p className="pillar-detail-text">{p.desc}</p>
+
+                  <div className="pillar-programme">
+                    <div className="pillar-programme-header">
+                      <h5 className="pillar-programme-name">{p.programme.name}</h5>
+                      <span className="pillar-programme-badge">Active</span>
+                    </div>
+                    <p className="pillar-programme-desc">{p.programme.desc}</p>
+                  </div>
+
                   <a href="#donate" className="btn-primary pillar-detail-cta">Support This Initiative</a>
                 </div>
               </div>
