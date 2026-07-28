@@ -118,7 +118,7 @@ function EventCard({ event, featured }) {
             style={{ objectFit: 'cover' }}
           />
         ) : (
-          <div style={{ width: '100%', height: '100%', background: 'var(--navy-mid)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '40px' }}>
+          <div style={{ width: '100%', height: '100%', background: 'var(--brahams-off-white)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '40px' }}>
             🗓️
           </div>
         )}

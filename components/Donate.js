@@ -139,7 +139,7 @@ export default function Donate() {
       <div className="container">
         <div className="donate-header">
           <span className="section-label">Support Our Mission</span>
-          <h2 className="donate-title">Your Generosity<br /><em style={{ fontStyle: 'italic', color: 'var(--gold)' }}>Transforms Lives</em></h2>
+          <h2 className="donate-title">Your Generosity<br /><em style={{ fontStyle: 'italic', color: 'var(--brahams-burgundy)' }}>Transforms Lives</em></h2>
           <p className="donate-sub">
             Every contribution, big or small, funds programmes that uplift communities,
             educate children, and build a better future for all.
@@ -297,7 +297,7 @@ export default function Donate() {
               <span className="donate-card-val">USDT</span>
             </div>
             <div className="donate-wallet">
-              <span style={{ fontSize: '1.1rem', wordBreak: 'break-all', fontFamily: 'var(--font-outfit)', fontWeight: 800, color: '#ffffff', letterSpacing: '0.05em' }}>
+              <span style={{ fontSize: '1.1rem', wordBreak: 'break-all', fontFamily: "'SFMono-Regular', Consolas, var(--font-outfit)", fontWeight: 700, color: 'var(--brahams-ink)', letterSpacing: '0.02em' }}>
                 {CRYPTO_WALLET}
               </span>
               <button className="donate-copy-btn" onClick={copyWallet}>

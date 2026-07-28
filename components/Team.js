@@ -64,7 +64,7 @@ export default function Team({ team = [] }) {
                       style={{ objectFit: 'cover', objectPosition: 'top' }}
                     />
                   ) : (
-                    <div style={{ width: '100%', height: '220px', background: 'var(--navy-mid)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '48px' }}>
+                    <div style={{ width: '100%', height: '220px', background: 'var(--brahams-off-white)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '48px' }}>
                       👤
                     </div>
                   )}
