@@ -6,7 +6,7 @@ import { schemaTypes } from './sanity/schemas';
 export default defineConfig({
   name: 'brahams-foundation',
   title: 'Brahams Foundation',
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'placeholder',
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || '4i697pd3',
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',
   plugins: [
     structureTool({
