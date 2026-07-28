@@ -18,7 +18,7 @@ const SOCIALS = [
   { icon: '📸', label: 'Instagram', href: 'https://www.instagram.com/brahamsfoundationke' },
   { icon: '📘', label: 'Facebook', href: 'https://www.facebook.com/share/1N8zvVTX44/' },
   { icon: '🎵', label: 'TikTok', href: 'https://www.tiktok.com/@brahamsfoundationmedia' },
-  { icon: '▶', label: 'YouTube', href: 'https://youtube.com/@brahamsfoundationmedia2131' },
+  { icon: '▶', label: 'YouTube', href: 'https://www.youtube.com/@BrahamsFoundationKenya' },
 ];
 
 const WEB3FORMS_ACCESS_KEY = '9f7cf63d-feb2-4e65-b3b7-57d352e8f215';

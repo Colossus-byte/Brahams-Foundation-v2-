@@ -5,7 +5,7 @@ const SOCIALS = [
   { icon: '📸', href: 'https://www.instagram.com/brahamsfoundationke', label: 'Instagram' },
   { icon: '📘', href: 'https://www.facebook.com/share/1N8zvVTX44/', label: 'Facebook' },
   { icon: '🎵', href: 'https://www.tiktok.com/@brahamsfoundationmedia', label: 'TikTok' },
-  { icon: '▶', href: 'https://youtube.com/@brahamsfoundationmedia2131', label: 'YouTube' },
+  { icon: '▶', href: 'https://www.youtube.com/@BrahamsFoundationKenya', label: 'YouTube' },
 ];
 
 export default function Footer() {

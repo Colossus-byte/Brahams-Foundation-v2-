@@ -205,7 +205,7 @@ export default function Donate() {
               Donate Now →
             </a>
             <a
-              href="https://youtube.com/@brahamsfoundationmedia2131"
+              href="https://www.youtube.com/@BrahamsFoundationKenya"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-outline"
