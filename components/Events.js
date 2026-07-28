@@ -39,7 +39,9 @@ export default function Events({ events = [] }) {
   const upcoming = events.filter((e) => e.status === 'Upcoming');
 
   const filtered = events.filter((e) => {
-    const matchStatus = activeStatus === 'All' || e.status === activeStatus;
+    const matchStatus = activeStatus === 'All'
+      || e.status === activeStatus
+      || (activeStatus === 'Upcoming' && e.status === 'Fundraising Now');
     const matchCat = activeCat === 'All' || eventCategories(e).includes(activeCat);
     return matchStatus && matchCat;
   });
