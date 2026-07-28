@@ -21,17 +21,47 @@ const SOCIALS = [
   { icon: '▶', label: 'YouTube', href: 'https://youtube.com/@brahamsfoundationmedia2131' },
 ];
 
+const WEB3FORMS_ACCESS_KEY = '9f7cf63d-feb2-4e65-b3b7-57d352e8f215';
+
 export default function Contact({ settings }) {
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle | submitting | success | error
+  const [errorMessage, setErrorMessage] = useState('');
   const [form, setForm] = useState({
     firstName: '', lastName: '', email: '', organisation: '', interest: '', message: '',
   });
 
   const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setStatus('submitting');
+    setErrorMessage('');
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: `${form.firstName} ${form.lastName}`.trim(),
+          email: form.email,
+          message: form.message,
+          organisation: form.organisation,
+          interest: form.interest,
+          subject: `New enquiry from ${form.firstName} ${form.lastName}`,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setStatus('success');
+      } else {
+        setStatus('error');
+        setErrorMessage(data.message || 'Something went wrong. Please try again.');
+      }
+    } catch {
+      setStatus('error');
+      setErrorMessage('Network error. Please check your connection and try again.');
+    }
   };
 
   return (
@@ -95,7 +125,7 @@ export default function Contact({ settings }) {
 
           {/* Right */}
           <div className="contact-form-wrap">
-            {submitted ? (
+            {status === 'success' ? (
               <div className="form-success">
                 <div className="form-success-icon">✅</div>
                 <h3 className="form-success-title">Message Received!</h3>
@@ -106,6 +136,15 @@ export default function Contact({ settings }) {
             ) : (
               <>
                 <h3 className="contact-form-title">Send a Message</h3>
+                {status === 'error' && (
+                  <div className="form-error">
+                    <span className="form-error-icon">⚠️</span>
+                    <p className="form-error-text">{errorMessage}</p>
+                    <button type="button" className="form-error-retry" onClick={() => setStatus('idle')}>
+                      Try Again
+                    </button>
+                  </div>
+                )}
                 <form className="contact-form" onSubmit={handleSubmit}>
                   <div className="form-row">
                     <div className="form-group">
@@ -179,8 +218,8 @@ export default function Contact({ settings }) {
                       onChange={handleChange}
                     />
                   </div>
-                  <button type="submit" className="form-submit">
-                    Send Message →
+                  <button type="submit" className="form-submit" disabled={status === 'submitting'}>
+                    {status === 'submitting' ? 'Sending…' : 'Send Message →'}
                   </button>
                 </form>
               </>
