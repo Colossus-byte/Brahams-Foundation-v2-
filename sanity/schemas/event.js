@@ -25,6 +25,14 @@ export default {
       validation: (Rule) => Rule.required(),
     },
     {
+      name: 'slug',
+      title: 'Slug',
+      description: 'Used for the shareable event page URL, e.g. /events/your-slug-here.',
+      type: 'slug',
+      options: { source: 'title', maxLength: 96 },
+      validation: (Rule) => Rule.required(),
+    },
+    {
       name: 'category',
       title: 'Categories',
       type: 'array',

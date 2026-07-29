@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import Link from 'next/link';
 import { PortableText } from '@portabletext/react';
 
 function formatDate(dateStr) {
@@ -117,6 +118,12 @@ export default function EventDetailModal({ event, onClose }) {
               <span className="event-modal-section-label">Why This School</span>
               <p className="event-modal-why">{event.whyThisSchool}</p>
             </div>
+          )}
+
+          {event.slug?.current && (
+            <Link href={`/events/${event.slug.current}`} className="event-modal-permalink">
+              🔗 View shareable page
+            </Link>
           )}
         </div>
       </div>

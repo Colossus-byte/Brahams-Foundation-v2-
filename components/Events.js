@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import EventDetailModal from './EventDetailModal';
 
 const STATUS_TABS = [
@@ -189,6 +190,11 @@ function EventCard({ event, featured, onViewDetails }) {
             <span className="event-btn event-btn-primary" style={{ opacity: 0.6, cursor: 'default' }}>Register</span>
           )}
         </div>
+        {event.slug?.current && (
+          <Link href={`/events/${event.slug.current}`} className="event-card-permalink">
+            🔗 Shareable page
+          </Link>
+        )}
       </div>
     </div>
   );

@@ -1,6 +1,32 @@
 export const eventsQuery = `*[_type == "event"] | order(date desc) {
   _id,
   title,
+  slug,
+  status,
+  category,
+  date,
+  endDate,
+  location,
+  coverPhoto {
+    asset->{url},
+    hotspot
+  },
+  shortDescription,
+  registrationLink,
+  featured,
+  heroTagline,
+  heroSubhead,
+  fullDescription,
+  fundraisingTarget,
+  fundraisingRaised,
+  budgetItems,
+  whyThisSchool
+}`;
+
+export const eventBySlugQuery = `*[_type == "event" && slug.current == $slug][0] {
+  _id,
+  title,
+  slug,
   status,
   category,
   date,
