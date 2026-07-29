@@ -1,17 +1,30 @@
 /* ================================================================
    BRAHAMS FOUNDATION — GLOBAL STYLES
-   Design System: White canvas + Navy #0d1b3e + Burgundy #A6192E
+   Design System: Alternating dark navy #0d1b3e / white canvas + Burgundy #A6192E
    Fonts: Fraunces (editorial serif) + Outfit (body/UI)
+
+   Dark sections locally redefine the shared surface/text tokens
+   (--brahams-ink, --brahams-white, --brahams-line, --brahams-off-white,
+   --brahams-burgundy-tint, --brahams-burgundy-border, --shadow-card)
+   inside their own section selector, so every existing component rule
+   that already consumes those tokens (cards, borders, form inputs,
+   badges) adapts automatically via the cascade — no per-component
+   overrides needed. See .hero / .mission / .edu-sponsor / .impact /
+   .team / .donate / .footer for the recipe.
 ================================================================ */
 
 :root {
   --brahams-blue: #0d1b3e;
+  --brahams-blue-light: #162040;
+  --brahams-blue-dark: #091428;
   --brahams-blue-soft: rgba(255, 255, 255, 0.7);
   --brahams-blue-line: rgba(255, 255, 255, 0.15);
   --brahams-burgundy: #A6192E;
   --brahams-burgundy-hover: #8B1526;
   --brahams-burgundy-tint: rgba(166, 25, 46, 0.06);
   --brahams-burgundy-border: rgba(166, 25, 46, 0.3);
+  --brahams-burgundy-tint-ondark: rgba(166, 25, 46, 0.2);
+  --brahams-burgundy-border-ondark: rgba(166, 25, 46, 0.5);
   --brahams-white: #FFFFFF;
   --brahams-off-white: #F9FAFB;
   --brahams-ink: #0d1b3e;
@@ -23,11 +36,25 @@
   --transition: all 0.2s ease;
   --transition-slow: all 0.2s ease;
   --shadow-card: 0 4px 24px rgba(13, 27, 62, 0.08);
+  --shadow-card-ondark: 0 4px 20px rgba(0, 0, 0, 0.35);
   --radius: 4px;
   --radius-sm: 3px;
   --container: 1280px;
   --section-py: 110px;
 }
+
+/* Reusable recipe applied inside each dark section's own selector:
+   background: var(--brahams-blue);
+   color: rgba(255,255,255,0.85);
+   --brahams-ink: #FFFFFF;
+   --brahams-ink-muted: rgba(255,255,255,0.85);
+   --brahams-ink-quiet: rgba(255,255,255,0.6);
+   --brahams-line: var(--brahams-blue-line);
+   --brahams-white: var(--brahams-blue-light);
+   --brahams-off-white: rgba(255,255,255,0.05);
+   --brahams-burgundy-tint: var(--brahams-burgundy-tint-ondark);
+   --brahams-burgundy-border: var(--brahams-burgundy-border-ondark);
+   --shadow-card: var(--shadow-card-ondark); */
 
 /* ===== RESET ===== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -65,7 +92,7 @@ ul { list-style: none; }
   align-items: center;
   gap: 8px;
   background: var(--brahams-burgundy);
-  color: var(--brahams-white);
+  color: #FFFFFF;
   font-weight: 700;
   font-size: 13px;
   letter-spacing: 1px;
@@ -176,7 +203,7 @@ ul { list-style: none; }
 .nav-link:hover::after { width: 100%; }
 .nav-donate {
   background: var(--brahams-burgundy);
-  color: var(--brahams-white) !important;
+  color: #FFFFFF !important;
   font-weight: 700;
   font-size: 12px;
   letter-spacing: 1.5px;
@@ -235,7 +262,7 @@ ul { list-style: none; }
 .nav-mobile-donate {
   margin-top: 12px;
   background: var(--brahams-burgundy);
-  color: var(--brahams-white);
+  color: #FFFFFF;
   font-weight: 700;
   font-size: 14px;
   letter-spacing: 2px;
@@ -254,11 +281,22 @@ ul { list-style: none; }
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  background: var(--brahams-blue);
+  color: rgba(255,255,255,0.85);
+  --brahams-ink: #FFFFFF;
+  --brahams-ink-muted: rgba(255,255,255,0.85);
+  --brahams-ink-quiet: rgba(255,255,255,0.6);
+  --brahams-line: var(--brahams-blue-line);
+  --brahams-white: var(--brahams-blue-light);
+  --brahams-off-white: rgba(255,255,255,0.05);
+  --brahams-burgundy-tint: var(--brahams-burgundy-tint-ondark);
+  --brahams-burgundy-border: var(--brahams-burgundy-border-ondark);
+  --shadow-card: var(--shadow-card-ondark);
 }
 .hero-bg {
   position: absolute;
   inset: 0;
-  background: var(--brahams-white);
+  background: var(--brahams-blue);
 }
 .hero-overlay { display: none; }
 .hero-body {
@@ -340,7 +378,7 @@ ul { list-style: none; }
   position: absolute;
   inset: 14px;
   border-radius: 50%;
-  border: 1px dashed rgba(13,27,62,0.15);
+  border: 1px dashed rgba(255,255,255,0.2);
   animation: spinSlow 30s linear infinite reverse;
 }
 .hero-emblem-img {
@@ -354,7 +392,7 @@ ul { list-style: none; }
 .hero-stats {
   position: relative;
   z-index: 2;
-  background: var(--brahams-blue);
+  background: var(--brahams-blue-light);
 }
 .hero-stats-inner {
   max-width: var(--container);
@@ -378,7 +416,7 @@ ul { list-style: none; }
   font-family: var(--font-serif);
   font-size: 36px;
   font-weight: 400;
-  color: var(--brahams-white);
+  color: var(--brahams-ink);
   line-height: 1;
   margin-bottom: 6px;
 }
@@ -395,7 +433,17 @@ ul { list-style: none; }
 ================================================================ */
 .mission {
   padding: var(--section-py) 0;
-  background: var(--brahams-white);
+  background: var(--brahams-blue);
+  color: rgba(255,255,255,0.85);
+  --brahams-ink: #FFFFFF;
+  --brahams-ink-muted: rgba(255,255,255,0.85);
+  --brahams-ink-quiet: rgba(255,255,255,0.6);
+  --brahams-line: var(--brahams-blue-line);
+  --brahams-white: var(--brahams-blue-light);
+  --brahams-off-white: rgba(255,255,255,0.05);
+  --brahams-burgundy-tint: var(--brahams-burgundy-tint-ondark);
+  --brahams-burgundy-border: var(--brahams-burgundy-border-ondark);
+  --shadow-card: var(--shadow-card-ondark);
   position: relative;
   overflow: hidden;
 }
@@ -422,8 +470,8 @@ ul { list-style: none; }
   position: absolute;
   bottom: -28px;
   right: -28px;
-  background: var(--brahams-blue);
-  border: 1px solid var(--brahams-blue-line);
+  background: var(--brahams-white);
+  border: 1px solid var(--brahams-line);
   border-radius: var(--radius);
   padding: 28px 32px;
   max-width: 280px;
@@ -442,7 +490,7 @@ ul { list-style: none; }
   font-size: 17px;
   font-style: italic;
   line-height: 1.5;
-  color: var(--brahams-white);
+  color: var(--brahams-ink);
 }
 .mission-quote-source {
   margin-top: 12px;
@@ -494,7 +542,17 @@ ul { list-style: none; }
 ================================================================ */
 .dockets {
   padding: var(--section-py) 0;
-  background: var(--brahams-white);
+  background: var(--brahams-blue);
+  color: rgba(255,255,255,0.85);
+  --brahams-ink: #FFFFFF;
+  --brahams-ink-muted: rgba(255,255,255,0.85);
+  --brahams-ink-quiet: rgba(255,255,255,0.6);
+  --brahams-line: var(--brahams-blue-line);
+  --brahams-white: var(--brahams-blue-light);
+  --brahams-off-white: rgba(255,255,255,0.05);
+  --brahams-burgundy-tint: var(--brahams-burgundy-tint-ondark);
+  --brahams-burgundy-border: var(--brahams-burgundy-border-ondark);
+  --shadow-card: var(--shadow-card-ondark);
 }
 .dockets-header { text-align: center; margin-bottom: 60px; }
 .dockets-title {
@@ -521,6 +579,19 @@ ul { list-style: none; }
   cursor: pointer;
 }
 .docket-card:nth-child(even) { flex-direction: row-reverse; }
+.docket-card:nth-child(2) {
+  background: #FFFFFF;
+  color: #374151;
+  --brahams-ink: #0d1b3e;
+  --brahams-ink-muted: #374151;
+  --brahams-ink-quiet: #6B7280;
+  --brahams-line: #E5E7EB;
+  --brahams-white: #FFFFFF;
+  --brahams-off-white: #F9FAFB;
+  --brahams-burgundy-tint: rgba(166, 25, 46, 0.06);
+  --brahams-burgundy-border: rgba(166, 25, 46, 0.3);
+  --shadow-card: 0 4px 24px rgba(13, 27, 62, 0.08);
+}
 .docket-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); border-color: var(--brahams-burgundy); }
 .docket-card::after { content: none; }
 .docket-img-wrap { position: relative; flex: 0 0 42%; overflow: hidden; }
@@ -1059,7 +1130,17 @@ ul { list-style: none; }
 ================================================================ */
 .impact {
   padding: var(--section-py) 0;
-  background: var(--brahams-white);
+  background: var(--brahams-blue);
+  color: rgba(255,255,255,0.85);
+  --brahams-ink: #FFFFFF;
+  --brahams-ink-muted: rgba(255,255,255,0.85);
+  --brahams-ink-quiet: rgba(255,255,255,0.6);
+  --brahams-line: var(--brahams-blue-line);
+  --brahams-white: var(--brahams-blue-light);
+  --brahams-off-white: rgba(255,255,255,0.05);
+  --brahams-burgundy-tint: var(--brahams-burgundy-tint-ondark);
+  --brahams-burgundy-border: var(--brahams-burgundy-border-ondark);
+  --shadow-card: var(--shadow-card-ondark);
   position: relative;
   overflow: hidden;
 }
@@ -1269,7 +1350,17 @@ ul { list-style: none; }
 ================================================================ */
 .team {
   padding: var(--section-py) 0;
-  background: var(--brahams-white);
+  background: var(--brahams-blue);
+  color: rgba(255,255,255,0.85);
+  --brahams-ink: #FFFFFF;
+  --brahams-ink-muted: rgba(255,255,255,0.85);
+  --brahams-ink-quiet: rgba(255,255,255,0.6);
+  --brahams-line: var(--brahams-blue-line);
+  --brahams-white: var(--brahams-blue-light);
+  --brahams-off-white: rgba(255,255,255,0.05);
+  --brahams-burgundy-tint: var(--brahams-burgundy-tint-ondark);
+  --brahams-burgundy-border: var(--brahams-burgundy-border-ondark);
+  --shadow-card: var(--shadow-card-ondark);
 }
 .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
 .team-photos { display: flex; flex-direction: column; gap: 20px; }
@@ -1287,7 +1378,7 @@ ul { list-style: none; }
   padding: 20px 20px 16px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--brahams-white);
+  color: #FFFFFF;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
@@ -1388,7 +1479,17 @@ ul { list-style: none; }
 ================================================================ */
 .news-page {
   padding: 140px 0 var(--section-py);
-  background: var(--brahams-white);
+  background: var(--brahams-blue);
+  color: rgba(255,255,255,0.85);
+  --brahams-ink: #FFFFFF;
+  --brahams-ink-muted: rgba(255,255,255,0.85);
+  --brahams-ink-quiet: rgba(255,255,255,0.6);
+  --brahams-line: var(--brahams-blue-line);
+  --brahams-white: var(--brahams-blue-light);
+  --brahams-off-white: rgba(255,255,255,0.05);
+  --brahams-burgundy-tint: var(--brahams-burgundy-tint-ondark);
+  --brahams-burgundy-border: var(--brahams-burgundy-border-ondark);
+  --shadow-card: var(--shadow-card-ondark);
 }
 .news-page-header { text-align: center; margin-bottom: 52px; max-width: 640px; margin-left: auto; margin-right: auto; }
 .news-page-title {
@@ -1401,7 +1502,17 @@ ul { list-style: none; }
 
 .news-post {
   padding: 140px 0 var(--section-py);
-  background: var(--brahams-white);
+  background: var(--brahams-blue);
+  color: rgba(255,255,255,0.85);
+  --brahams-ink: #FFFFFF;
+  --brahams-ink-muted: rgba(255,255,255,0.85);
+  --brahams-ink-quiet: rgba(255,255,255,0.6);
+  --brahams-line: var(--brahams-blue-line);
+  --brahams-white: var(--brahams-blue-light);
+  --brahams-off-white: rgba(255,255,255,0.05);
+  --brahams-burgundy-tint: var(--brahams-burgundy-tint-ondark);
+  --brahams-burgundy-border: var(--brahams-burgundy-border-ondark);
+  --shadow-card: var(--shadow-card-ondark);
 }
 .news-post-container { max-width: 760px; }
 .news-post-back {
@@ -1523,7 +1634,17 @@ ul { list-style: none; }
 ================================================================ */
 .donate {
   padding: var(--section-py) 0;
-  background: var(--brahams-white);
+  background: var(--brahams-blue);
+  color: rgba(255,255,255,0.85);
+  --brahams-ink: #FFFFFF;
+  --brahams-ink-muted: rgba(255,255,255,0.85);
+  --brahams-ink-quiet: rgba(255,255,255,0.6);
+  --brahams-line: var(--brahams-blue-line);
+  --brahams-white: var(--brahams-blue-light);
+  --brahams-off-white: rgba(255,255,255,0.05);
+  --brahams-burgundy-tint: var(--brahams-burgundy-tint-ondark);
+  --brahams-burgundy-border: var(--brahams-burgundy-border-ondark);
+  --shadow-card: var(--shadow-card-ondark);
   position: relative;
   overflow: hidden;
 }
@@ -1673,7 +1794,7 @@ ul { list-style: none; }
 }
 .donate-copy-btn {
   background: var(--brahams-burgundy);
-  color: var(--brahams-white);
+  color: #FFFFFF;
   font-size: 11px;
   font-weight: 700;
   padding: 5px 12px;
@@ -1834,8 +1955,18 @@ ul { list-style: none; }
    FOOTER
 ================================================================ */
 .footer {
-  background: var(--brahams-off-white);
-  border-top: 1px solid var(--brahams-line);
+  background: var(--brahams-blue-dark);
+  color: rgba(255,255,255,0.85);
+  --brahams-ink: #FFFFFF;
+  --brahams-ink-muted: rgba(255,255,255,0.85);
+  --brahams-ink-quiet: rgba(255,255,255,0.6);
+  --brahams-line: rgba(255,255,255,0.12);
+  --brahams-white: var(--brahams-blue-light);
+  --brahams-off-white: rgba(255,255,255,0.05);
+  --brahams-burgundy-tint: var(--brahams-burgundy-tint-ondark);
+  --brahams-burgundy-border: var(--brahams-burgundy-border-ondark);
+  --shadow-card: var(--shadow-card-ondark);
+  border-top: 1px solid rgba(255,255,255,0.1);
   padding: 80px 0 0;
 }
 .footer-grid {
@@ -2229,7 +2360,17 @@ ul { list-style: none; }
 ================================================================ */
 .edu-sponsor {
   padding: var(--section-py) 0;
-  background: var(--brahams-off-white);
+  background: var(--brahams-blue);
+  color: rgba(255,255,255,0.85);
+  --brahams-ink: #FFFFFF;
+  --brahams-ink-muted: rgba(255,255,255,0.85);
+  --brahams-ink-quiet: rgba(255,255,255,0.6);
+  --brahams-line: var(--brahams-blue-line);
+  --brahams-white: var(--brahams-blue-light);
+  --brahams-off-white: rgba(255,255,255,0.05);
+  --brahams-burgundy-tint: var(--brahams-burgundy-tint-ondark);
+  --brahams-burgundy-border: var(--brahams-burgundy-border-ondark);
+  --shadow-card: var(--shadow-card-ondark);
   position: relative;
   overflow: hidden;
 }
@@ -2330,7 +2471,7 @@ ul { list-style: none; }
   bottom: -20px;
   left: -18px;
   background: var(--brahams-burgundy);
-  color: var(--brahams-white);
+  color: #FFFFFF;
   border-radius: var(--radius);
   padding: 14px 18px;
   box-shadow: var(--shadow-card);
@@ -2345,7 +2486,7 @@ ul { list-style: none; }
   font-size: 15px;
   font-weight: 700;
   line-height: 1;
-  color: var(--brahams-white);
+  color: #FFFFFF;
 }
 .edu-photo-badge-label {
   font-family: var(--font-sans);
