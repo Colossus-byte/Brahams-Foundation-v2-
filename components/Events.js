@@ -28,7 +28,8 @@ function StatusBadge({ status }) {
     : status === 'Fundraising Now' ? 'badge badge-fundraising'
     : status === 'Ongoing' ? 'badge badge-ongoing'
     : 'badge badge-past';
-  return <span className={cls}>{status}</span>;
+  const label = status === 'Fundraising Now' ? 'Fundraising Ongoing' : status;
+  return <span className={cls}>{label}</span>;
 }
 
 export default function Events({ events = [] }) {
