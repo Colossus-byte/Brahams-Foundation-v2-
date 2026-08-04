@@ -11,6 +11,18 @@
 
 ---
 
+## DO NOT REMOVE
+
+These are protected features. Do not remove, disable, or materially alter any of the following in any future commit without explicit instruction from the user — even as an incidental side effect of an unrelated refactor:
+
+- **Every event card's shareable link.** Each event card in `components/Events.js` (`EventCard`) MUST render, for every Sanity `event` document that has `slug.current` set: (1) a "Share" link (`<Link>`, opens in a new tab) pointing to `/events/[slug]`, and (2) a "Copy link" button that copies the full URL to the clipboard and shows a "Copied!" confirmation. This must work automatically from the Sanity slug field alone — no per-event manual wiring.
+- **The standalone `/events/[slug]` page** (`app/events/[slug]/page.js`) MUST exist as a full page (not a modal) and render: cover photo, title, date/date-range, location, categories, full story (`fullDescription`), budget items, fundraising progress bar (when fundraising), a "How To Give" section with M-Pesa and bank wire details, and a Donate Now CTA.
+- **`scripts/verify-event-pages.mjs`** (run via `npm run test:events`) asserts that every Sanity event with a slug returns HTTP 200 at `/events/[slug]`. Keep this script working and passing; it's the regression check for the two points above.
+
+If you need to change styling, copy, or layout in this area, that's fine — just make sure the link, the copy button, the full-page route, and the test above all still work afterward.
+
+---
+
 ## Environment Variables
 
 File: `.env.local`
@@ -163,7 +175,7 @@ Environmental Stewardship was removed — it is a major docket, not a minor pill
 ### `Events` — ✅ Sanity (`event`)
 `components/Events.js` · `'use client'`
 
-Receives `events` array from Sanity. Filter tabs (All / Upcoming / Past) and category pills (Sports / Education / Community / Environmental / Health / Women / Disability) filter the live data. Shows "Events Coming Soon" empty state when no data. Event cards display cover photo from `cdn.sanity.io` via Next.js `<Image>`. Registration links open externally.
+Receives `events` array from Sanity. Filter tabs (All / Upcoming / Past) and category pills (Sports / Education / Community / Environmental / Health / Women / Disability) filter the live data. Shows "Events Coming Soon" empty state when no data. Event cards display cover photo from `cdn.sanity.io` via Next.js `<Image>`. Registration links open externally. Every card with a `slug` also renders a "Share" link to `/events/[slug]` and a "Copy link" button — see [DO NOT REMOVE](#do-not-remove).
 
 ---
 

@@ -988,16 +988,33 @@ ul { list-style: none; }
 .event-btn-primary:hover { background: var(--brahams-burgundy-hover); }
 .event-btn-outline { background: var(--brahams-white); color: var(--brahams-ink); border: 1px solid var(--brahams-line); }
 .event-btn-outline:hover { border-color: var(--brahams-burgundy); color: var(--brahams-burgundy); }
-.event-card-permalink {
-  display: block;
-  text-align: center;
+.event-card-share {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   margin-top: 10px;
+}
+.event-card-permalink {
   font-size: 11px;
   font-weight: 600;
   color: var(--brahams-ink-quiet);
   transition: var(--transition);
 }
 .event-card-permalink:hover { color: var(--brahams-burgundy); }
+.event-card-share-sep { font-size: 11px; color: var(--brahams-line); }
+.event-card-copy-btn {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brahams-ink-quiet);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.event-card-copy-btn:hover { color: var(--brahams-burgundy); }
+.event-card-copy-btn.copied { color: var(--brahams-burgundy); }
 
 /* Empty state */
 .events-empty {
@@ -1151,6 +1168,10 @@ ul { list-style: none; }
   --shadow-card: var(--shadow-card-ondark);
 }
 .event-post-container { max-width: 760px; }
+.event-post-badges {
+  position: static;
+  margin-bottom: 20px;
+}
 .event-post-back {
   display: inline-block;
   font-size: 13px;

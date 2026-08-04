@@ -151,6 +151,19 @@ function EventCard({ event, featured, onViewDetails }) {
   const pct = hasFundraising
     ? Math.min(100, Math.round(((event.fundraisingRaised || 0) / event.fundraisingTarget) * 100))
     : null;
+  const slug = event.slug?.current;
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyLink = async () => {
+    if (!slug || typeof window === 'undefined' || !navigator.clipboard) return;
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}/events/${slug}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard write can be denied by the browser; the Share link still works as a fallback.
+    }
+  };
 
   return (
     <div className={`event-card${featured ? ' featured' : ''}`}>
@@ -204,15 +217,34 @@ function EventCard({ event, featured, onViewDetails }) {
             <span className="event-btn event-btn-primary" style={{ opacity: 0.6, cursor: 'default' }}>Register</span>
           )}
         </div>
-        {event.slug?.current && (
-          <Link
-            href={`/events/${event.slug.current}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="event-card-permalink"
-          >
-            🔗 Shareable page
-          </Link>
+        {/*
+          PROTECTED FEATURE — DO NOT REMOVE OR MODIFY WITHOUT EXPLICIT INSTRUCTION.
+          Every event with a Sanity `slug.current` MUST render a link to its
+          standalone page at /events/[slug] (app/events/[slug]/page.js) plus a
+          "Copy link" button. This is required, not optional — see the
+          "DO NOT REMOVE" section in CLAUDE.md. Verified by
+          `npm run test:events` (scripts/verify-event-pages.mjs), which fetches
+          every Sanity event with a slug and asserts /events/[slug] returns 200.
+        */}
+        {slug && (
+          <div className="event-card-share">
+            <Link
+              href={`/events/${slug}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="event-card-permalink"
+            >
+              🔗 Share
+            </Link>
+            <span className="event-card-share-sep">·</span>
+            <button
+              type="button"
+              className={`event-card-copy-btn${copied ? ' copied' : ''}`}
+              onClick={handleCopyLink}
+            >
+              {copied ? 'Copied!' : 'Copy link'}
+            </button>
+          </div>
         )}
       </div>
     </div>

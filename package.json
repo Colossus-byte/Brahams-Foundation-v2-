@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:events": "node scripts/verify-event-pages.mjs"
   },
   "dependencies": {
     "@portabletext/react": "^3.2.4",

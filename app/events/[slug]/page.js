@@ -15,6 +15,24 @@ function formatDate(dateStr) {
   });
 }
 
+function formatMonthYear(dateStr) {
+  if (!dateStr) return '';
+  return new Date(dateStr).toLocaleDateString('en-US', {
+    year: 'numeric', month: 'short',
+  });
+}
+
+function formatEventDate(event) {
+  if (event.endDate) {
+    return `${formatMonthYear(event.date)} — ${formatMonthYear(event.endDate)}`;
+  }
+  return formatDate(event.date);
+}
+
+function eventCategories(event) {
+  return Array.isArray(event.category) ? event.category : event.category ? [event.category] : [];
+}
+
 function formatKSh(n) {
   return `KSh ${Number(n || 0).toLocaleString()}`;
 }
@@ -57,6 +75,7 @@ export default async function EventDetailPage({ params }) {
   if (!event) notFound();
 
   const imgUrl = event.coverPhoto?.asset?.url;
+  const categories = eventCategories(event);
   const hasFundraising = event.status === 'Fundraising Now'
     && typeof event.fundraisingTarget === 'number'
     && event.fundraisingTarget > 0;
@@ -82,8 +101,16 @@ export default async function EventDetailPage({ params }) {
             <h1 className="event-modal-hero">{event.heroTagline || event.title}</h1>
             <p className="event-modal-subhead">{event.heroSubhead || event.shortDescription}</p>
 
+            {categories.length > 0 && (
+              <div className="event-card-badges event-post-badges">
+                {categories.map((cat) => (
+                  <span key={cat} className="badge badge-cat">{cat}</span>
+                ))}
+              </div>
+            )}
+
             <div className="event-modal-meta">
-              <span className="event-modal-meta-item">📅 {formatDate(event.date)}</span>
+              <span className="event-modal-meta-item">📅 {formatEventDate(event)}</span>
               <span className="event-modal-meta-item">📍 {event.location}</span>
             </div>
 
