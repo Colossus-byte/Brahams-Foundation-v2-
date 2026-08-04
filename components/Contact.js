@@ -226,6 +226,19 @@ export default function Contact({ settings }) {
             )}
           </div>
         </div>
+
+        <div className="contact-map">
+          <h3 className="contact-map-title">Visit Our Office</h3>
+          <div className="contact-map-frame">
+            <iframe
+              src="https://maps.google.com/maps?q=Nyasrek+Mall+Ukwala+Ugenya+Siaya+Kenya&output=embed&z=16"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+              title="Brahams Foundation office location"
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

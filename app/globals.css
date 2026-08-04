@@ -25,6 +25,7 @@
   --brahams-burgundy-border: rgba(166, 25, 46, 0.3);
   --brahams-burgundy-tint-ondark: rgba(166, 25, 46, 0.2);
   --brahams-burgundy-border-ondark: rgba(166, 25, 46, 0.5);
+  --brahams-gold: #D4AF37;
   --brahams-white: #FFFFFF;
   --brahams-off-white: #F9FAFB;
   --brahams-ink: #0d1b3e;
@@ -318,7 +319,7 @@ ul { list-style: none; }
   gap: 8px;
   background: transparent;
   border: none;
-  color: var(--brahams-burgundy);
+  color: var(--brahams-gold);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 3px;
@@ -1962,6 +1963,17 @@ ul { list-style: none; }
   padding: 44px;
 }
 .contact-form-title { font-family: var(--font-serif); font-size: 28px; font-weight: 400; color: var(--brahams-ink); margin-bottom: 32px; }
+.contact-map { margin-top: 64px; }
+.contact-map-title { font-family: var(--font-serif); font-size: 28px; font-weight: 400; color: var(--brahams-ink); margin-bottom: 24px; }
+.contact-map-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border-top: 3px solid var(--brahams-gold);
+  box-shadow: var(--shadow-card);
+}
+.contact-map-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 .contact-form { display: flex; flex-direction: column; gap: 20px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .form-group { display: flex; flex-direction: column; gap: 8px; }
