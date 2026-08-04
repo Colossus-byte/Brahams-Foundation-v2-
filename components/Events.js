@@ -20,6 +20,20 @@ function formatDate(dateStr) {
   });
 }
 
+function formatMonthYear(dateStr) {
+  if (!dateStr) return '';
+  return new Date(dateStr).toLocaleDateString('en-US', {
+    year: 'numeric', month: 'short',
+  });
+}
+
+function formatEventDate(event) {
+  if (event.endDate) {
+    return `${formatMonthYear(event.date)} — ${formatMonthYear(event.endDate)}`;
+  }
+  return formatDate(event.date);
+}
+
 function eventCategories(event) {
   return Array.isArray(event.category) ? event.category : event.category ? [event.category] : [];
 }
@@ -164,7 +178,7 @@ function EventCard({ event, featured, onViewDetails }) {
       <div className="event-card-body">
         <h3 className="event-card-title">{event.title}</h3>
         <div className="event-card-meta">
-          <span className="event-card-meta-item">📅 {formatDate(event.date)}</span>
+          <span className="event-card-meta-item">📅 {formatEventDate(event)}</span>
           <span className="event-card-meta-item">📍 {event.location}</span>
         </div>
         <p className="event-card-desc">{event.shortDescription}</p>
