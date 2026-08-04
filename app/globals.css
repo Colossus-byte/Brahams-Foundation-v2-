@@ -716,6 +716,7 @@ ul { list-style: none; }
   transform: scaleX(0);
   transition: transform 0.4s ease;
 }
+.pillar-item:hover { transform: translateY(-2px); cursor: pointer; }
 .pillar-item:hover::before { transform: scaleX(1); }
 .pillar-item:focus-visible { outline: 2px solid var(--brahams-burgundy); outline-offset: -2px; }
 .pillar-item.active {
@@ -730,6 +731,14 @@ ul { list-style: none; }
   font-weight: 400;
   color: var(--brahams-ink);
   line-height: 1.25;
+}
+.pillar-cta {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--brahams-burgundy);
 }
 
 /* Each card's expand panel is nested directly beneath it, not shared across the row */

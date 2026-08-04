@@ -98,6 +98,7 @@ export default function Pillars() {
               >
                 <div className="pillar-icon">{p.icon}</div>
                 <h3 className="pillar-name">{p.name}</h3>
+                <span className="pillar-cta">{openStates[i] ? 'Show less −' : 'Learn more +'}</span>
               </button>
 
               <div className={`pillar-detail-wrap${openStates[i] ? ' open' : ''}`}>
