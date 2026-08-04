@@ -191,7 +191,12 @@ function EventCard({ event, featured, onViewDetails }) {
           )}
         </div>
         {event.slug?.current && (
-          <Link href={`/events/${event.slug.current}`} className="event-card-permalink">
+          <Link
+            href={`/events/${event.slug.current}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="event-card-permalink"
+          >
             🔗 Shareable page
           </Link>
         )}
